@@ -18,7 +18,7 @@ for (const l of ep.lines) {
   let q = 0, n = 0; for (let i = a; i < b; i++) if (Math.abs(d[i]) > pk * .05) { q += d[i] ** 2; n++; }
   clips[l.id] = { buf, off: a / SR, dur: (b - a) / SR + .05, gain: Math.min(.95 / pk, .2 / Math.sqrt(q / n)) }; cur += l.gap; L[l.id] = cur; cur += clips[l.id].dur; E[l.id] = cur;
 }
-export const total = cur + ep.tail;
+export const total = cur + ep.tail; if (ep.hook && total > 30) throw Error(`too long for the short format: ${total.toFixed(1)}s (max 30)`);
 export const speaking = (who, t) => ep.lines.some(l => l.who === who && t >= L[l.id] && t < E[l.id]);
 export const mouth = (who, t) => { for (const l of ep.lines) if (l.who === who && t >= L[l.id] && t < E[l.id]) { const c = clips[l.id], d = c.buf.getChannelData(0), i = Math.floor((t - L[l.id] + c.off) * SR); let s = 0; for (let k = 0; k < 900; k += 6) s += Math.abs(d[i + k] || 0); return s / 150 * c.gain > .06; } return false; };
 
