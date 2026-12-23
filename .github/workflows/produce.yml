@@ -42,6 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          if [ "$OK" = success ]; then M="Listo: **$EP** en español e inglés. Descargalos al pie de esta página (5 días): $URL"; else M="Algo falló al producirlo. Detalle: $URL"; fi
+          if [ "$OK" = success ]; then M="Listo: **$EP** en español e inglés. Descargalos al pie de esta página (5 días): $URL — Si te gustan, comentá \`/subir $EP\` y entran en la cola del canal."; else M="Algo falló al producirlo. Detalle: $URL"; fi
           gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "$M"
         env: { GH_TOKEN: "${{ github.token }}", OK: "${{ needs.render.result }}", EP: "${{ needs.prepare.outputs.episode }}", NUM: "${{ github.event.issue.number }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
