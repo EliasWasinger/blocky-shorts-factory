@@ -1,0 +1,205 @@
+{
+ "date": "2026-12-23",
+ "stories": [
+  {
+   "id": "stealth-snack",
+   "trend": "💰 Sneaky Thief",
+   "why": "Convierte un simple robo de comida nocturna en un atraco profesional.",
+   "set": "village",
+   "cast": [
+    "nico",
+    "hen",
+    "boss"
+   ],
+   "hook": {
+    "es": "POV: robas la mansión más difícil del vecindario 💀",
+    "en": "POV: robbing the hardest mansion in town 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Tengo el botín más grande del mundo!",
+     "en": "I have the biggest loot in the world.",
+     "mood": "greedy",
+     "pose": "holdup",
+     "event": {
+      "type": "money",
+      "who": "nico",
+      "value": 5000
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Deja la galleta en su lugar.",
+     "en": "Put the cookie back where it was.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "boss"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "boss",
+     "es": "¿Qué tienes en las manos?",
+     "en": "What do you have in your hands?",
+     "mood": "angry"
+    },
+    {
+     "who": "nico",
+     "es": "¡Fue la gallina quien abrió el frasco!",
+     "en": "It was the hen who opened the jar!",
+     "mood": "panic",
+     "pose": "flail",
+     "event": {
+      "type": "lose",
+      "who": "nico",
+      "value": 5000
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "Lávate los dientes.",
+     "en": "Brush your teeth.",
+     "mood": "chill",
+     "react": "nico"
+    }
+   ],
+   "score": 9.5,
+   "note": "La estructura es perfecta y el giro final es muy natural."
+  },
+  {
+   "id": "prison-morning",
+   "trend": "Ragdoll Prison (MULTIPLAYER)",
+   "why": "Muestra la desesperación de levantarse temprano con físicas graciosas.",
+   "set": "mine",
+   "cast": [
+    "nico",
+    "hen",
+    "zombie"
+   ],
+   "hook": {
+    "es": "POV: tu alarma suena a las siete 💀",
+    "en": "POV: your alarm goes off at seven 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Rompí la cerradura! ¡Soy libre!",
+     "en": "I broke the lock! I am free!",
+     "mood": "greedy",
+     "pose": "cheer",
+     "event": {
+      "type": "jump",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Todavía no suenan las alarmas.",
+     "en": "The alarms haven't even gone off yet.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "zombie"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "zombie",
+     "es": "Buenos días, querido prisionero.",
+     "en": "Good morning, dear prisoner.",
+     "mood": "happy"
+    },
+    {
+     "who": "nico",
+     "es": "¡El guardia me atrapó!",
+     "en": "The guard got me!",
+     "mood": "panic",
+     "pose": "cold",
+     "event": {
+      "type": "freeze",
+      "who": "nico"
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "Son las siete de la mañana.",
+     "en": "It is seven in the morning.",
+     "mood": "chill",
+     "react": "nico"
+    }
+   ],
+   "score": 8.5,
+   "note": "El ritmo es bueno, pero la conexión entre el guardia y la alarma podría ser más clara."
+  },
+  {
+   "id": "skinwalker-sibling",
+   "trend": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+   "why": "Confundir a un familiar cercano con un impostor cambiaformas.",
+   "set": "mine",
+   "cast": [
+    "nico",
+    "hen",
+    "rival"
+   ],
+   "hook": {
+    "es": "POV: tu amigo actúa muy extraño hoy 💀",
+    "en": "POV: your friend is acting super weird today 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "Ese no es mi verdadero compañero.",
+     "en": "That is not my real teammate.",
+     "mood": "shock",
+     "pose": "cold",
+     "event": {
+      "type": "freeze",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Tiene tu misma sudadera puesta.",
+     "en": "He is wearing your exact same hoodie.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "rival"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "rival",
+     "es": "Me la prestaste ayer.",
+     "en": "You lent it to me yesterday.",
+     "mood": "smug"
+    },
+    {
+     "who": "nico",
+     "es": "¡El impostor habla con su voz!",
+     "en": "The imposter speaks with his voice!",
+     "mood": "panic",
+     "pose": "flail",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "Es tu hermano menor.",
+     "en": "He is your younger brother.",
+     "mood": "chill",
+     "react": "nico"
+    }
+   ],
+   "score": 8,
+   "note": "La premisa es muy popular, el remate es seco y efectivo."
+  }
+ ]
+}
