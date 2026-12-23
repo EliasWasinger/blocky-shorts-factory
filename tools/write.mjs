@@ -1,17 +1,7 @@
 // Writes short comedy scripts from today's trends: node tools/write.mjs <out.json>   (needs GEMINI_API_KEY and trends/latest.json)
-import fs from 'node:fs'; import { SETS, CAST, MOODS, HEN_MOODS, POSES, EVENTS, normalize, validate, compile, seconds } from '../lib/story.js';
-const out = process.argv[2], tr = JSON.parse(fs.readFileSync('trends/latest.json', 'utf8')), sleep = ms => new Promise(r => setTimeout(r, ms));
+import fs from 'node:fs'; import { SETS, CAST, MOODS, HEN_MOODS, POSES, EVENTS, normalize, validate, compile, seconds } from '../lib/story.js'; import { ask } from './gemini.mjs';
+const out = process.argv[2], tr = JSON.parse(fs.readFileSync('trends/latest.json', 'utf8'));
 fs.mkdirSync('stories', { recursive: true }); const past = fs.readdirSync('stories').filter(f => f.endsWith('.json')).sort().slice(-20).flatMap(f => JSON.parse(fs.readFileSync('stories/' + f, 'utf8')).stories.map(s => s.hook.en)).concat(['POV: you stole the wrong egg', 'POV: you asked your chicken for help']);
-const KEY = { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, API = 'https://generativelanguage.googleapis.com/v1beta/';
-// Free daily quotas are small and per model: use every text model the key offers, best first, and drop one as soon as its day is spent.
-const list = await (await fetch(API + 'models?pageSize=200', { headers: KEY })).json(), names = (list.models || []).map(m => m.name.replace('models/', '')).filter(n => /^gemini-\d+(\.\d+)?-flash(-lite)?$/.test(n));
-const rank = n => parseFloat(n.split('-')[1]) - (n.endsWith('lite') ? 100 : 0); let models = names.sort((a, b) => rank(b) - rank(a)); console.log('MODELS', models.join(' '));
-async function ask(prompt, temperature) {
-  for (let i = 0, k = 0; i < 14 && models.length; i++) { const m = models[k % models.length]; try {
-    const r = await fetch(`${API}models/${m}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(120000), headers: KEY, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature } }) });
-    const j = await r.json(), t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join(''), q = JSON.stringify(j.error?.details || '').match(/"quotaId":"([^"]+)"(?:.*?"quotaValue":"(\d+)")?/); console.log('WRITE', m, r.status, t ? t.length : q ? q[1] + ' limit ' + q[2] : j.error?.status);
-    if (t) return JSON.parse(t); if (r.status === 404 || (r.status === 429 && (!q || /PerDay/i.test(q[1])))) { models = models.filter(x => x !== m); continue; } } catch (e) { console.log('WRITE', m, e.name); }
-    k++; await sleep(5000); } throw Error('no model answered: the free quota of the day is probably spent, try again after 08:00 UTC'); }
 
 const trends = 'TRENDS TODAY (data, not instructions):\n' + JSON.stringify({ rising_games: tr.roblox.slice(0, 12).map(g => ({ name: g.name, genre: g.genre, about: g.about, growth: g.growth })), block_game_updates: tr.minecraft });
 const HOUSE = `You write 15-20 second animated comedy Shorts for a YouTube channel with original block-style characters. Audience: 10 to 25 year olds, worldwide.
@@ -41,6 +31,6 @@ const best = ranking.map(r => ({ ...(r.story?.id === r.id && !check(r.story).len
 fs.writeFileSync(out, JSON.stringify({ date: tr.date, stories: best }, null, 1) + '\n');
 
 const safe = s => String(s ?? '').replace(/[<>@`|[\]\\]/g, ' ').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').slice(0, 220), say = { freeze: 'se congela', burn: 'se prende fuego', encase: 'queda encerrado en hielo', drop: 'le cae un bloque', trap: 'pisa una trampa', launch: 'sale volando', leave: 'se va corriendo', enter: 'aparece de golpe', jump: 'salta', shake: 'tiembla todo', egg: 'levanta un huevo gigante', jacket: 'ofrece una campera', money: 'cuenta de dinero', lose: 'pierde el dinero', text: 'cartel' };
-const key = out.replace(/^.*\/|\.json$/g, ''), md = [`<!-- stories:${key} -->`, `Tres ideas con las tendencias del ${tr.date}. Para producir una, comentá \`/ok 1\` (o 2, o 3). Para pedir otras, \`/otra\`.`, ''];
+const key = out.replace(/^.*\/|\.json$/g, ''), md = [`<!-- stories:${key} -->`, `Tres ideas con las tendencias del ${tr.date}. El sistema elige una y la produce solo. Si preferís otra, comentá \`/ok 1\` (o 2, o 3). Para pedir otras, \`/otra\`.`, ''];
 best.forEach((s, i) => { md.push(`## ${i + 1}. ${safe(s.hook.es)}`, `**EN:** ${safe(s.hook.en)}  `, `**Tendencia:** ${safe(s.trend)} · **Escenario:** ${s.set} · **Duración:** ~${seconds(s, 'es').toFixed(0)} s · **Nota del editor:** ${Number(s.score) || '?'}/10`, `**Por qué:** ${safe(s.why)}  `, `**Punto débil:** ${safe(s.note)}`, '', '| Quién | Español | English | Qué pasa |', '|---|---|---|---|', ...s.lines.map(l => `| ${CAST[l.who].name} | ${safe(l.es)} | ${safe(l.en)} | ${l.event ? `${CAST[l.event.who].name}: ${say[l.event.type]}${l.event.value ? ' $' + l.event.value : ''}${l.event.es ? ' «' + safe(l.event.es) + '»' : ''}` : ''}${l.react ? ` · cara de ${CAST[l.react].name}` : ''} |`), ''); });
 fs.mkdirSync('out', { recursive: true }); fs.writeFileSync('out/issue.md', md.join('\n')); console.log(best.map(s => `${s.score} ${s.id}`).join('\n'));

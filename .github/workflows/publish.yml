@@ -1,11 +1,12 @@
 name: Queue for YouTube
-# The owner watched the videos and approves them: they join the release "approved". gta6-reels-factory
+# The owner approves the videos, or they passed the automatic checks of produce.yml: they join the release "approved". gta6-reels-factory
 # (daily-shorts) takes them from there and schedules one a day. No YouTube credentials live in this repo.
 on:
   issue_comment: { types: [created] }
   workflow_dispatch:
     inputs:
       episode: { description: "Episode id", required: true, type: string }
+      issue: { description: "Issue number for the report", required: false, type: string }
 permissions:
   contents: write
   issues: write
@@ -16,7 +17,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.comment.user.login == github.repository_owner && startsWith(github.event.comment.body, '/subir ') && contains(github.event.issue.labels.*.name, 'scripts') && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env: { GH_TOKEN: "${{ github.token }}", NUM: "${{ github.event.issue.number }}" }
+    env: { GH_TOKEN: "${{ github.token }}", NUM: "${{ github.event.issue.number || inputs.issue }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }

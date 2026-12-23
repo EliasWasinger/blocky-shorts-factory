@@ -1,30 +1,58 @@
 name: Propose scripts
+# Autopilot: writes the scripts of the day, picks one without a person and starts its production.
+# Scheduled runs do nothing while enough Shorts are waiting to be published. The second one is a retry.
 on:
   workflow_dispatch:
+    inputs:
+      force: { description: "Run even with enough Shorts waiting", type: boolean, default: true }
   schedule:
     - cron: "17 9 * * *" # 06:17 in Argentina, after the free Gemini quota resets (08:00 UTC)
+    - cron: "47 15 * * *"
   issue_comment: { types: [created] }
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency: { group: scripts, cancel-in-progress: false }
 jobs:
   scripts:
     if: github.event_name != 'issue_comment' || (github.event.comment.user.login == github.repository_owner && github.event.comment.body == '/otra' && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}", MIN_DAYS: "4" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: node tools/trends.mjs
-      - run: node tools/write.mjs "stories/$(date -u +%F)-${{ github.run_number }}.json"
+      - id: need
+        run: |
+          DAYS=$(node tools/backlog.mjs "$([ "$AUTO" = true ] && echo auto)"); GO=true
+          if [ "$EVENT" = schedule ] && [ "$DAYS" -ge "$MIN_DAYS" ]; then GO=false; fi
+          echo "$DAYS days of Shorts waiting, write scripts: $GO" | tee -a "$GITHUB_STEP_SUMMARY"; echo "go=$GO" >> "$GITHUB_OUTPUT"
+        env: { AUTO: "${{ vars.AUTO_PUBLISH }}", EVENT: "${{ (github.event_name == 'workflow_dispatch' && !inputs.force) && 'schedule' || github.event_name }}" }
+      - if: steps.need.outputs.go == 'true'
+        run: node tools/write.mjs "stories/$(date -u +%F)-${{ github.run_number }}.json"
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-      - run: |
+      - id: issue
+        run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trends stories && git commit -qm "Add script proposals for $(date -u +%F)" && git pull -q --rebase && git push -q
-          gh label create scripts --color FFD93B --description "Scripts waiting for approval" 2>/dev/null || true
+          [ "$GO" = true ] && W="Add script proposals" || W="Update trends"
+          git add trends stories && { git diff --cached --quiet || git commit -qm "$W for $(date -u +%F)"; }; git pull -q --rebase && git push -q
+          [ "$GO" = true ] || exit 0
+          gh label create scripts --color FFD93B --description "Script proposals" 2>/dev/null || true
           OLD=$(gh issue list --label scripts --state open --json number,author --jq '.[]|select(.author.is_bot)|.number')
-          gh issue create --title "Guiones $(date -u +%F)" --body-file out/issue.md --label scripts --assignee "$GITHUB_REPOSITORY_OWNER"
-          # Yesterday's proposals leave the inbox; /ok still works on a closed issue.
-          for n in $OLD; do gh issue close "$n" --reason "not planned" --comment "Hay una tanda nueva. Igual podés aprobar un guion de esta con /ok."; done
-        env: { GH_TOKEN: "${{ github.token }}" }
+          NEW=$(gh issue create --title "Guiones $(date -u +%F)" --body-file out/issue.md --label scripts --assignee "$GITHUB_REPOSITORY_OWNER"); echo "number=${NEW##*/}" >> "$GITHUB_OUTPUT"
+          for n in $OLD; do gh issue close "$n" --reason "not planned" --comment "Hay una tanda nueva."; done
+        env: { GO: "${{ steps.need.outputs.go }}" }
+      - if: steps.need.outputs.go == 'true'
+        name: Pick one and produce it
+        run: |
+          node tools/pick.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ ! -f out/pick.json ]; then gh issue comment "$NUM" --body "Ningún guion pasó la revisión automática, así que no se produce ninguno. El sistema vuelve a probar solo."; exit 0; fi
+          p() { node -p "JSON.parse(require('fs').readFileSync('out/pick.json','utf8')).$1"; }
+          gh issue comment "$NUM" --body "Elegido: **$(p hook)** ($(p score)/10). $(p reason) Ya se está produciendo."
+          gh workflow run produce.yml -f stories="$(p stories)" -f number="$(p number)" -f issue="$NUM"
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", NUM: "${{ steps.issue.outputs.number }}" }
+      - if: failure() && steps.issue.outputs.number != ''
+        run: gh issue comment "$NUM" --body "La elección automática falló. El sistema vuelve a probar solo. Detalle $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        env: { NUM: "${{ steps.issue.outputs.number }}" }

@@ -5,6 +5,7 @@ on:
     inputs:
       stories: { description: "Script file, like 2026-12-23-2", required: true, type: string }
       number: { description: "Script number", required: true, type: choice, options: ["1", "2", "3"] }
+      issue: { description: "Issue number for the report", required: false, type: string }
 permissions:
   contents: write
   issues: write
@@ -36,12 +37,36 @@ jobs:
     uses: ./.github/workflows/render.yml
     with: { episode: "${{ needs.prepare.outputs.episode }}", lang: "${{ matrix.lang }}" }
     secrets: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-  report:
+  # Nobody watches the video before it goes out, so it has to pass these checks.
+  verify:
     needs: [prepare, render]
-    if: always() && needs.prepare.result != 'skipped' && github.event_name == 'issue_comment'
+    strategy: { fail-fast: false, matrix: { lang: [es, en] } }
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ needs.prepare.outputs.episode }}-${{ matrix.lang }}", path: q }
+      - uses: actions/cache@v4
+        with: { path: ~/debs, key: debs-ubuntu-v1 }
+      - run: |
+          set -o pipefail; bash tools/ci-deps.sh
+          node tools/verify.mjs "$EP" "$L" "q/$EP-$L.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+        env: { EP: "${{ needs.prepare.outputs.episode }}", L: "${{ matrix.lang }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+  report:
+    needs: [prepare, render, verify]
+    if: always() && needs.prepare.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions: { issues: write, actions: write, contents: read }
     steps:
       - run: |
-          if [ "$OK" = success ]; then M="Listo: **$EP** en español e inglés. Descargalos al pie de esta página (5 días): $URL — Si te gustan, comentá \`/subir $EP\` y entran en la cola del canal."; else M="Algo falló al producirlo. Detalle: $URL"; fi
+          # Publishing without a person only happens while the repository variable AUTO_PUBLISH is "true".
+          if [ "$MADE" != success ] || [ "$RENDER" != success ]; then M="Algo falló al producirlo y no se publica. Detalle: $URL"
+          elif [ "$CHECK" != success ]; then M="**$EP** no pasó los controles automáticos y no se publica. Detalle: $URL — Si lo mirás y está bien, comentá \`/subir $EP\`."
+          elif [ "$AUTO" = true ]; then gh workflow run publish.yml -R "$GITHUB_REPOSITORY" -f episode="$EP" -f issue="$NUM"; M="**$EP** pasó los controles en español e inglés y entra solo en la cola del canal. Videos (5 días): $URL"
+          else M="Listo: **$EP** pasó los controles en español e inglés. Descargalos al pie de esta página (5 días): $URL — Si te gustan, comentá \`/subir $EP\` y entran en la cola del canal."; fi
+          echo "$M" >> "$GITHUB_STEP_SUMMARY"; [[ "$NUM" =~ ^[0-9]+$ ]] || exit 0
           gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "$M"
-        env: { GH_TOKEN: "${{ github.token }}", OK: "${{ needs.render.result }}", EP: "${{ needs.prepare.outputs.episode }}", NUM: "${{ github.event.issue.number }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        env: { GH_TOKEN: "${{ github.token }}", AUTO: "${{ vars.AUTO_PUBLISH }}", MADE: "${{ needs.prepare.result }}", RENDER: "${{ needs.render.result }}", CHECK: "${{ needs.verify.result }}", EP: "${{ needs.prepare.outputs.episode }}", NUM: "${{ github.event.issue.number || inputs.issue }}", URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }

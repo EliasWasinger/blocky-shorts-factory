@@ -1,0 +1,23 @@
+name: Check a finished Short
+# Runs the automatic checks on a video of the release "approved". "against" compares it with another script, to prove that the checks can fail.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id", required: true, type: string }
+      against: { description: "Script to compare with (default: its own)", required: false, type: string }
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy: { fail-fast: false, matrix: { lang: [es, en] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/debs, key: debs-ubuntu-v1 }
+      - run: |
+          set -o pipefail; [[ "$EP$SCRIPT" =~ ^[a-z0-9-]+$ ]]; bash tools/ci-deps.sh
+          gh release download approved -p "$EP-$L.mp4" -D q
+          node tools/verify.mjs "$SCRIPT" "$L" "q/$EP-$L.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+        env: { EP: "${{ inputs.episode }}", SCRIPT: "${{ inputs.against || inputs.episode }}", L: "${{ matrix.lang }}", GH_TOKEN: "${{ github.token }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
