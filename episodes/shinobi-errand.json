@@ -1,0 +1,294 @@
+{
+ "id": "shinobi-errand",
+ "lang": "es",
+ "title": [
+  "",
+  ""
+ ],
+ "hook": "POV: haces drama para\nun mandado simple 💀",
+ "tail": 1.3,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¡Alcancé el nivel máximo de poder!"
+  },
+  {
+   "id": "l2",
+   "who": "rival",
+   "gap": 0.85,
+   "text": "¡Se siente un aura legendaria!"
+  },
+  {
+   "id": "l3",
+   "who": "nico",
+   "gap": 0.9,
+   "text": "¡Cruzaré el mapa en un segundo!"
+  },
+  {
+   "id": "l4",
+   "who": "hen",
+   "gap": 1.55,
+   "text": "Solo iba por un jugo."
+  },
+  {
+   "id": "l5",
+   "who": "rival",
+   "gap": 0.22,
+   "text": "Tanto poder y olvidó las papitas."
+  }
+ ],
+ "cast": {
+  "nico": [
+   "Puck",
+   "An over-excited young gamer, high energy, fast, very expressive, screams in comic panic when things go wrong."
+  ],
+  "rival": [
+   "Fenrir",
+   "A smug show-off teenager who thinks he is the best player, slow confident brag, panics in a high voice when he loses."
+  ],
+  "hen": [
+   "Kore",
+   "An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace."
+  ]
+ },
+ "i18n": {
+  "en": {
+   "title": [
+    "",
+    ""
+   ],
+   "hook": "POV: going on a super\ndramatic errand 💀",
+   "lines": {
+    "l1": "I reached the maximum power level!",
+    "l2": "I feel a legendary aura!",
+    "l3": "I will cross the map in seconds!",
+    "l4": "He just went for juice.",
+    "l5": "All that power and he forgot chips."
+   },
+   "labels": {}
+  }
+ },
+ "stage": {
+  "set": "village",
+  "setOptions": {},
+  "actors": {
+   "nico": {
+    "type": "nico",
+    "at": [
+     -1.45,
+     0
+    ],
+    "face": 0.25,
+    "color": "#ffd93b"
+   },
+   "hen": {
+    "type": "hen",
+    "at": [
+     0.05,
+     0.35
+    ],
+    "face": 0.04,
+    "mood": "deadpan",
+    "color": "#ffffff"
+   },
+   "rival": {
+    "type": "rival",
+    "at": [
+     1.5,
+     0
+    ],
+    "face": -0.17,
+    "color": "#c9a2ff"
+   }
+  },
+  "props": {},
+  "actions": [
+   [
+    "l1-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "happy"
+    }
+   ],
+   [
+    "l1-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "cheer"
+    }
+   ],
+   [
+    "l1.end+0.08",
+    "nico",
+    "shake",
+    {
+     "k": 0.18
+    }
+   ],
+   [
+    "l2-0.04",
+    "rival",
+    "mood",
+    {
+     "name": "shock"
+    }
+   ],
+   [
+    "l2.end+0.08",
+    "nico",
+    "mood",
+    {
+     "name": "shock"
+    }
+   ],
+   [
+    "l3-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "smug"
+    }
+   ],
+   [
+    "l3-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "reach"
+    }
+   ],
+   [
+    "l3.end+0.08",
+    "nico",
+    "mood",
+    {
+     "name": "shock"
+    }
+   ],
+   [
+    "l3.end+0.08",
+    "nico",
+    "launch"
+   ],
+   [
+    "l4-0.04",
+    "hen",
+    "mood",
+    {
+     "name": "chill"
+    }
+   ],
+   [
+    "l5-0.04",
+    "rival",
+    "mood",
+    {
+     "name": "angry"
+    }
+   ]
+  ],
+  "shots": [
+   [
+    0,
+    "medium",
+    "nico",
+    {}
+   ],
+   [
+    "l1.end+0.08",
+    "wide",
+    [
+     "nico",
+     "hen",
+     "rival"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l2-0.08",
+    "close",
+    "rival",
+    {}
+   ],
+   [
+    "l2.end+0.08",
+    "extreme",
+    "nico",
+    {}
+   ],
+   [
+    "l3-0.08",
+    "close",
+    "nico",
+    {}
+   ],
+   [
+    "l3.end+0.08",
+    "wide",
+    [
+     "nico",
+     "hen",
+     "rival"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l4-0.08",
+    "close",
+    "hen",
+    {}
+   ],
+   [
+    "l5-0.08",
+    "close",
+    "rival",
+    {
+     "tilt": -0.06
+    }
+   ]
+  ],
+  "hud": [],
+  "sounds": [
+   [
+    "l1.end+0.08",
+    "rumble"
+   ],
+   [
+    "l2.end+0.08",
+    "boom"
+   ]
+  ],
+  "quiet": [
+   [
+    "l1.end+0.08",
+    "l2-0.05"
+   ],
+   [
+    "l2.end",
+    "l3-0.05"
+   ],
+   [
+    "l3.end+0.08",
+    "l4-0.05"
+   ]
+  ]
+ }
+}
