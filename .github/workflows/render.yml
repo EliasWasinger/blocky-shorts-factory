@@ -4,6 +4,12 @@ on:
     inputs:
       episode: { description: "Episode id (episodes/<id>.json)", required: true, type: string }
       lang: { description: "Language", required: true, type: choice, options: [es, en], default: es }
+  workflow_call:
+    inputs:
+      episode: { required: true, type: string }
+      lang: { required: true, type: string }
+    secrets:
+      GEMINI_API_KEY: { required: false }
 permissions:
   contents: read
 concurrency: { group: "render-${{ inputs.episode }}-${{ inputs.lang }}", cancel-in-progress: true }
@@ -14,6 +20,7 @@ jobs:
     strategy: { matrix: { shard: [0, 1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: |
@@ -26,15 +33,16 @@ jobs:
         run: node ci.mjs audio "$EP" "$LANG2"
         env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}" }
       - uses: actions/upload-artifact@v4
-        with: { name: "part-${{ matrix.shard }}", path: "out/*", retention-days: 1 }
+        with: { name: "part-${{ inputs.lang }}-${{ matrix.shard }}", path: "out/*", retention-days: 1 }
   join:
     needs: segment
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/download-artifact@v4
-        with: { pattern: "part-*", path: out, merge-multiple: true }
+        with: { pattern: "part-${{ inputs.lang }}-*", path: out, merge-multiple: true }
       - run: |
           for i in 1 2 3 4; do sudo timeout 40 apt-get update -qq; sudo timeout 75 apt-get install -y -qq -d --no-install-recommends ffmpeg > /dev/null && break; echo "slow mirror, retry $i"; done
           sudo timeout 120 apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
@@ -44,3 +52,9 @@ jobs:
         env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}" }
       - uses: actions/upload-artifact@v4
         with: { name: "${{ inputs.episode }}-${{ inputs.lang }}", path: "out/${{ inputs.episode }}-${{ inputs.lang }}.mp4", retention-days: 5 }
+      - name: Ear check
+        continue-on-error: true
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || exit 0
+          node tools/listen.mjs out/audio.wav | tee -a "$GITHUB_STEP_SUMMARY"
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
