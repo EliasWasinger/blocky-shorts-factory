@@ -31,4 +31,5 @@ jobs:
           [ -z "$NUM" ] || gh issue comment "$NUM" --body "**$EP** entró en la cola del canal: sale primero en inglés y después en español, un Short por día."
         env: { COMMENT: "${{ github.event.comment.body || format('/subir {0}', inputs.episode) }}" }
       - if: failure() && env.NUM != ''
-        run: gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "No pude ponerlo en la cola. Detalle: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "No pude ponerlo en la cola. Detalle: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
