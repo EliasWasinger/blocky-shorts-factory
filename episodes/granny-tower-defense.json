@@ -1,0 +1,336 @@
+{
+ "id": "granny-tower-defense",
+ "lang": "es",
+ "title": [
+  "",
+  ""
+ ],
+ "hook": "POV: te atrapan despierto\na medianoche 💀",
+ "tail": 1.3,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¡Ataquen la base principal con todo!"
+  },
+  {
+   "id": "l2",
+   "who": "boss",
+   "gap": 1.05,
+   "text": "¡El jefe final es invencible!"
+  },
+  {
+   "id": "l3",
+   "who": "granny",
+   "gap": 1.6,
+   "text": "¿Quién anda despierto a estas horas?"
+  },
+  {
+   "id": "l4",
+   "who": "nico",
+   "gap": 0.22,
+   "text": "¡Es medianoche! ¡Corran por sus vidas!"
+  },
+  {
+   "id": "l5",
+   "who": "granny",
+   "gap": 1.15,
+   "text": "¡Qué bien! ¡Más nietos para tejer suéteres!"
+  }
+ ],
+ "cast": {
+  "nico": [
+   "Puck",
+   "An over-excited young gamer, high energy, fast, very expressive, screams in comic panic when things go wrong."
+  ],
+  "boss": [
+   "Orus",
+   "A huge intimidating monster boss with a deep booming voice who has very ordinary, polite, domestic worries."
+  ],
+  "granny": [
+   "Gacrux",
+   "A gigantic grandmother hen: terrifying and deep when angry, instantly sweet and loving a second later."
+  ]
+ },
+ "i18n": {
+  "en": {
+   "title": [
+    "",
+    ""
+   ],
+   "hook": "POV: getting caught\npast your bedtime 💀",
+   "lines": {
+    "l1": "Attack the main base with everything!",
+    "l2": "The final boss is invincible!",
+    "l3": "Who is awake at this hour?",
+    "l4": "It's midnight! Run for your lives!",
+    "l5": "Wonderful! More grand-kids to knit sweaters for!"
+   },
+   "labels": {}
+  }
+ },
+ "stage": {
+  "set": "obby",
+  "setOptions": {},
+  "actors": {
+   "nico": {
+    "type": "nico",
+    "at": [
+     0.5,
+     0
+    ],
+    "face": -0.03,
+    "color": "#ffd93b"
+   },
+   "granny": {
+    "type": "granny",
+    "at": [
+     0.3,
+     -3.6
+    ],
+    "face": 0,
+    "scale": 4.3,
+    "mood": "awake",
+    "color": "#e3a6ff"
+   },
+   "boss": {
+    "type": "boss",
+    "at": [
+     2.9,
+     -2.3
+    ],
+    "face": -0.36,
+    "scale": 1.7,
+    "hidden": true,
+    "color": "#8dff7a"
+   }
+  },
+  "props": {},
+  "actions": [
+   [
+    "l1-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "angry"
+    }
+   ],
+   [
+    "l1-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "cheer"
+    }
+   ],
+   [
+    "l1.end+0.08",
+    "boss",
+    "show"
+   ],
+   [
+    "l1.end+0.08",
+    "boss",
+    "shake",
+    {
+     "k": 0.16
+    }
+   ],
+   [
+    "l2-0.04",
+    "boss",
+    "mood",
+    {
+     "name": "panic"
+    }
+   ],
+   [
+    "l2.end+0.08",
+    "nico",
+    "shake",
+    {
+     "k": 0.18
+    }
+   ],
+   [
+    "l3-0.04",
+    "granny",
+    "mood",
+    {
+     "name": "awake"
+    }
+   ],
+   [
+    "l4-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "cry"
+    }
+   ],
+   [
+    "l4-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "flail"
+    }
+   ],
+   [
+    "l4.end+0.08",
+    "boss",
+    "mood",
+    {
+     "name": "panic"
+    }
+   ],
+   [
+    "l4.end+0.08",
+    "boss",
+    "move",
+    {
+     "to": [
+      13.9,
+      -2.3
+     ],
+     "dur": 1.1,
+     "style": "run",
+     "face": 1.4
+    }
+   ],
+   [
+    "l4.end+1.18",
+    "boss",
+    "hide"
+   ],
+   [
+    "l5-0.04",
+    "granny",
+    "mood",
+    {
+     "name": "chill"
+    }
+   ]
+  ],
+  "shots": [
+   [
+    0,
+    "medium",
+    "nico",
+    {}
+   ],
+   [
+    "l1.end+0.08",
+    "wide",
+    [
+     "boss",
+     "nico",
+     "granny"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l2-0.08",
+    "low",
+    "boss",
+    {
+     "tilt": 0.06
+    }
+   ],
+   [
+    "l2.end+0.08",
+    "wide",
+    [
+     "nico",
+     "boss",
+     "granny"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l2.end+0.78",
+    "extreme",
+    "nico",
+    {}
+   ],
+   [
+    "l3-0.08",
+    "low",
+    "granny",
+    {}
+   ],
+   [
+    "l4-0.08",
+    "close",
+    "nico",
+    {}
+   ],
+   [
+    "l4.end+0.08",
+    "wide",
+    [
+     "nico",
+     "granny"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l5-0.08",
+    "low",
+    "granny",
+    {}
+   ]
+  ],
+  "hud": [],
+  "sounds": [
+   [
+    "l1.end+0.08",
+    "boom"
+   ],
+   [
+    "l2.end+0.08",
+    "rumble"
+   ],
+   [
+    "l2.end+0.78",
+    "boom"
+   ]
+  ],
+  "quiet": [
+   [
+    "l1.end+0.08",
+    "l2-0.05"
+   ],
+   [
+    "l2.end+0.08",
+    "l3-0.05"
+   ],
+   [
+    "l4.end+0.08",
+    "l5-0.05"
+   ]
+  ]
+ }
+}
