@@ -1,0 +1,143 @@
+{
+ "id": "chicken-advice",
+ "voices": "ice-cave",
+ "lang": "es",
+ "title": [
+  "LA CUEVA DE HIELO",
+  "NUEVA"
+ ],
+ "hook": "POV: le pediste ayuda\na tu gallina 💀",
+ "tail": 2.4,
+ "lines": [
+  {
+   "id": "n2",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¡Me congelo! ¡Me congelo! ¿Qué hago?"
+  },
+  {
+   "id": "c2",
+   "who": "clota",
+   "gap": 0.15,
+   "text": "El fuego quita el congelamiento."
+  },
+  {
+   "id": "n3",
+   "who": "nico",
+   "gap": 0.12,
+   "text": "¡Eres una genia!"
+  },
+  {
+   "id": "n4",
+   "who": "nico",
+   "gap": 0.75,
+   "text": "¡Funciona! Ya no tengo frío."
+  },
+  {
+   "id": "n5",
+   "who": "nico",
+   "gap": 0.3,
+   "text": "¡Estoy en llamas!"
+  },
+  {
+   "id": "c3",
+   "who": "clota",
+   "gap": 0.2,
+   "text": "Sí. Así funciona el fuego."
+  },
+  {
+   "id": "n6",
+   "who": "nico",
+   "gap": 0.12,
+   "text": "¡Agua! ¡Agua! ¡Agua!"
+  },
+  {
+   "id": "c4",
+   "who": "clota",
+   "gap": 1.15,
+   "text": "Es una cueva de hielo, campeón."
+  }
+ ],
+ "cast": {
+  "nico": [
+   "Puck",
+   "An over-excited young gamer, high energy, fast, very expressive. Lines about freezing, being on fire, and water are screamed in comic panic; the line about not being cold anymore is relieved and smug."
+  ],
+  "clota": [
+   "Kore",
+   "An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace."
+  ]
+ },
+ "i18n": {
+  "en": {
+   "title": [
+    "THE BRAND NEW",
+    "ICE CAVE"
+   ],
+   "hook": "POV: you asked your\nchicken for help 💀",
+   "lines": {
+    "n2": "I'm freezing! I'm freezing! What do I do?",
+    "c2": "Fire cures freezing.",
+    "n3": "You're a genius!",
+    "n4": "It works! I'm not cold anymore.",
+    "n5": "I'm on fire!",
+    "c3": "Yes. That's how fire works.",
+    "n6": "Water! Water! Water!",
+    "c4": "It's an ice cave, champ."
+   }
+  }
+ },
+ "stage": {
+    "set": "ice-cave",
+    "burstColor": "#dff4ff",
+    "actors": {"nico":{"type":"nico","at":[0,0],"face":0.15,"color":"#ffd93b","pose":"cold","mood":"panic"},"clota":{"type":"hen","at":[1.2,0.25],"face":-0.12,"mood":"deadpan","color":"#ffffff"}},
+    "props": {"drop":{"type":"block","material":"snow","size":[1.5,0.8,1.3],"at":[6.1,0.6,0],"hidden":true}},
+    "beats": {"ignite":"n3.end+0.3","jump":"n6.end+0.1","bonk":"n6.end+0.6","plop":"c4.end+0.45"},
+    "actions": [
+      ["n2","nico","freeze"],
+      ["n3-0.05","nico","mood",{"name":"happy"}],
+      ["ignite","nico","burn"],
+      ["ignite+0.3","nico","freeze",{"on":false}],
+      ["ignite","nico","pose",{"name":"cheer"}],
+      ["n4","nico","mood",{"name":"smug"}],
+      ["n4.end+0.05","nico","mood",{"name":"shock"}],
+      ["n4.end+0.05","nico","pose",{"name":"idle"}],
+      ["n5","nico","mood",{"name":"panic"}],
+      ["n5","nico","pose",{"name":"flail"}],
+      ["n6","nico","move",{"to":[4.3,0],"until":"jump","style":"run","face":1.2}],
+      ["jump","nico","move",{"to":[5.2,0],"until":"bonk","style":"jump","height":1.5}],
+      ["jump","nico","pose",{"name":"dive"}],
+      ["jump","nico","mood",{"name":"happy"}],
+      ["jump","clota","move",{"to":[7.6,0.3],"dur":0.02,"style":"jump","height":0,"face":-0.15}],
+      ["bonk","nico","pose",{"name":"facedown"}],
+      ["bonk","nico","mood",{"name":"closed"}],
+      ["bonk","nico","shake",{"k":0.2}],
+      ["bonk","nico","burst"],
+      ["plop-0.35","drop","drop"],
+      ["plop+0.08","drop","hide"],
+      ["plop+0.08","nico","burn",{"on":false}],
+      ["plop+0.08","nico","move",{"to":[6.2,0],"dur":0.02,"style":"jump","height":0,"face":0}],
+      ["plop+0.08","nico","pose",{"name":"cheer"}],
+      ["plop+0.08","nico","mood",{"name":"shock"}],
+      ["plop+0.38","nico","freeze"],
+      ["plop+0.38","nico","encase"]
+    ],
+    "shots": [
+      [0,"close","nico",{"offset":[0,0,0.3]}],
+      ["c2-0.08","close","clota"],
+      ["n3-0.06","medium","nico",{"offset":[0.3,0,0.3]}],
+      ["n4.end+0.02","extreme","nico",{"offset":[0,0,0.2]}],
+      ["n5-0.05","medium","nico",{"tilt":0.07,"punch":0.2}],
+      ["c3-0.1","close","clota"],
+      ["n6-0.03","medium","nico",{"follow":true,"offset":[0.5,0,2.4],"tilt":-0.05}],
+      ["jump","wide",["nico","clota"],{"settle":0.55,"offset":[0,0.3,0.2]}],
+      ["c4-0.1","close","clota"],
+      ["c4.end+0.03","wide",["nico","clota"],{"settle":0.6,"offset":[0,0.2,0]}],
+      ["plop+0.8","extreme","nico",{"offset":[0,0,0.55]}],
+      ["plop+1.5","close","clota"]
+    ],
+    "sounds": [["n4.end+0.05","boom"],["bonk","bonk"],["plop","hit"],["plop+0.8","boom"]],
+    "quiet": [["c2-0.1","c2.end+0.1"],["n4.end","n5"],["c3-0.1","n6-0.05"],["bonk","end"]],
+    "fast": [["n6","jump"]]
+  }
+}
