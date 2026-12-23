@@ -1,0 +1,24 @@
+{ "id": "steal-egg", "title": ["ROBÉ EL HUEVO", "MÁS RARO"],
+  "lines": [
+    {"id":"n1","who":"nico","gap":0.25,"text":"¡El huevo más raro del juego! ¡Me lo robo!"},
+    {"id":"c1","who":"clota","gap":0.3,"text":"Tiene guardiana."},
+    {"id":"n2","who":"nico","gap":0.4,"text":"¿Qué guardiana? No veo a nadie."},
+    {"id":"a1","who":"abuela","gap":1.6,"text":"¿Quién toca mi huevo?"},
+    {"id":"n3","who":"nico","gap":0.3,"text":"¡Corre! ¡Corre! ¡Corre!"},
+    {"id":"c2","who":"clota","gap":0.3,"text":"Te presento a mi abuela."},
+    {"id":"n4","who":"nico","gap":0.15,"text":"¿Tu abuela?"},
+    {"id":"n5","who":"nico","gap":1.5,"text":"¡Una trampa! ¿Quién la puso aquí?"},
+    {"id":"c3","who":"clota","gap":0.4,"text":"La pusiste tú. Ayer."},
+    {"id":"a2","who":"abuela","gap":1.3,"text":"Quédate el huevo, mi amor. Me voy de vacaciones."},
+    {"id":"n6","who":"nico","gap":1.3,"text":"¿Gratis? ¡Voy a ser millonario!"},
+    {"id":"p1","who":"pollito","gap":1.5,"text":"¡Papá!"},
+    {"id":"n7","who":"nico","gap":0.4,"text":"¿Cuánto dinero da por segundo?"},
+    {"id":"c4","who":"clota","gap":0.35,"text":"¿Dar? Come cien por segundo."},
+    {"id":"n8","who":"nico","gap":0.6,"text":"¡Abuela, vuelva!"}
+  ], "tail": 2.5,
+  "cast": {
+    "nico": ["Puck", "Cartoon comedy acting in neutral Latin American Spanish. An over-excited young gamer, high energy, fast, very expressive. Greedy excitement about the egg and the money; the running, trap and last lines are screamed in comic panic. Leave a clear two-second silence between lines."],
+    "clota": ["Kore", "Cartoon comedy acting in neutral Latin American Spanish. An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace. Leave a clear two-second silence between lines."],
+    "abuela": ["Gacrux", "Cartoon comedy acting in neutral Latin American Spanish. A gigantic grandmother hen. First line: slow, deep, terrifying and menacing. Second line: instantly a sweet, loving, cheerful grandma. Leave a clear two-second silence between lines."],
+    "pollito": ["Leda", "Cartoon comedy acting in Spanish. A tiny newborn chick, very high-pitched, adorable and delighted, shouting its first word once."]
+  } }
