@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-23",
+ "stories": [
+  {
+   "id": "granny-tower-defense",
+   "trend": "[👻] Reverse Tower Defense",
+   "why": "Convierte una incursión de fantasía oscura en la típica situación doméstica de abuela cariñosa pero estricta.",
+   "set": "obby",
+   "cast": [
+    "nico",
+    "granny",
+    "boss"
+   ],
+   "hook": {
+    "es": "POV: te atrapan despierto a medianoche 💀",
+    "en": "POV: getting caught past your bedtime 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Ataquen la base principal con todo!",
+     "en": "Attack the main base with everything!",
+     "mood": "angry",
+     "pose": "cheer",
+     "event": {
+      "type": "enter",
+      "who": "boss"
+     }
+    },
+    {
+     "who": "boss",
+     "es": "¡El jefe final es invencible!",
+     "en": "The final boss is invincible!",
+     "mood": "panic",
+     "event": {
+      "type": "shake",
+      "who": "nico"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "granny",
+     "es": "¿Quién anda despierto a estas horas?",
+     "en": "Who is awake at this hour?",
+     "mood": "awake"
+    },
+    {
+     "who": "nico",
+     "es": "¡Es medianoche! ¡Corran por sus vidas!",
+     "en": "It's midnight! Run for your lives!",
+     "mood": "cry",
+     "pose": "flail",
+     "event": {
+      "type": "leave",
+      "who": "boss"
+     }
+    },
+    {
+     "who": "granny",
+     "es": "¡Qué bien! ¡Más nietos para tejer suéteres!",
+     "en": "Wonderful! More grand-kids to knit sweaters for!",
+     "mood": "chill"
+    }
+   ],
+   "score": 8.5,
+   "note": "El cambio de jefe final a la abuela es gracioso, pero la transición del pánico en el medio pierde un poco de ritmo."
+  },
+  {
+   "id": "shinobi-errand",
+   "trend": "Shinobi Origins [UPDATE 1]",
+   "why": "Exagera la preparación épica del anime para terminar haciendo el mandado más cotidiano y flojo.",
+   "set": "village",
+   "cast": [
+    "nico",
+    "hen",
+    "rival"
+   ],
+   "hook": {
+    "es": "POV: haces drama para un mandado simple 💀",
+    "en": "POV: going on a super dramatic errand 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Alcancé el nivel máximo de poder!",
+     "en": "I reached the maximum power level!",
+     "mood": "happy",
+     "pose": "cheer",
+     "event": {
+      "type": "shake",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "rival",
+     "es": "¡Se siente un aura legendaria!",
+     "en": "I feel a legendary aura!",
+     "mood": "shock",
+     "react": "nico"
+    },
+    {
+     "who": "nico",
+     "es": "¡Cruzaré el mapa en un segundo!",
+     "en": "I will cross the map in seconds!",
+     "mood": "smug",
+     "pose": "reach",
+     "event": {
+      "type": "launch",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Solo iba por un jugo.",
+     "en": "He just went for juice.",
+     "mood": "chill"
+    },
+    {
+     "who": "rival",
+     "es": "Tanto poder y olvidó las papitas.",
+     "en": "All that power and he forgot chips.",
+     "mood": "angry"
+    }
+   ],
+   "score": 8.2,
+   "note": "El remate funciona muy bien, aunque la premisa de la preparación exagerada de anime ya es un tropo bastante visto."
+  },
+  {
+   "id": "skinwalker-laundry",
+   "trend": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+   "why": "Es gracioso porque la prueba definitiva de identidad no es un código secreto, sino la flojera habitual de un amigo.",
+   "set": "snow-base",
+   "cast": [
+    "nico",
+    "rival",
+    "boss"
+   ],
+   "hook": {
+    "es": "POV: tu amigo limpia su cuarto demasiado bien 💀",
+    "en": "POV: your friend cleans his room too well 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "Demuestra que eres el verdadero Rival. ¡Dobla esto!",
+     "en": "Prove you are the real Rival. Fold this!",
+     "mood": "angry",
+     "pose": "give"
+    },
+    {
+     "who": "rival",
+     "es": "Pan comido, amigo.",
+     "en": "Piece of cake, buddy.",
+     "mood": "smug",
+     "pose": "cheer",
+     "event": {
+      "type": "text",
+      "who": "rival",
+      "es": "¡PERFECTO!",
+      "en": "PERFECT!"
+     }
+    },
+    {
+     "who": "nico",
+     "es": "¡Imposible! ¡El origami es perfecto!",
+     "en": "Impossible! The origami is perfect!",
+     "mood": "panic",
+     "event": {
+      "type": "enter",
+      "who": "boss"
+     },
+     "react": "rival"
+    },
+    {
+     "who": "boss",
+     "es": "¡Ese no es tu amigo!",
+     "en": "That is not your friend!",
+     "mood": "shock"
+    },
+    {
+     "who": "nico",
+     "es": "¡Elimínenlo! ¡El verdadero Rival nunca limpia su ropa!",
+     "en": "Destroy him! Real Rival never cleans his clothes!",
+     "mood": "panic",
+     "pose": "flail",
+     "event": {
+      "type": "launch",
+      "who": "rival"
+     }
+    }
+   ],
+   "score": 7.8,
+   "note": "La premisa es buena, pero la última línea explica el chiste de forma demasiado explícita en lugar de dejarlo implícito."
+  }
+ ]
+}
