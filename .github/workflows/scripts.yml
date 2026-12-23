@@ -1,6 +1,8 @@
 name: Propose scripts
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *" # 06:17 in Argentina, after the free Gemini quota resets (08:00 UTC)
   issue_comment: { types: [created] }
 permissions:
   contents: write
@@ -8,7 +10,7 @@ permissions:
 concurrency: { group: scripts, cancel-in-progress: false }
 jobs:
   scripts:
-    if: github.event_name == 'workflow_dispatch' || (github.event.comment.user.login == github.repository_owner && github.event.comment.body == '/otra' && !github.event.issue.pull_request)
+    if: github.event_name != 'issue_comment' || (github.event.comment.user.login == github.repository_owner && github.event.comment.body == '/otra' && !github.event.issue.pull_request)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -21,5 +23,8 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add trends stories && git commit -qm "Add script proposals for $(date -u +%F)" && git pull -q --rebase && git push -q
           gh label create scripts --color FFD93B --description "Scripts waiting for approval" 2>/dev/null || true
+          OLD=$(gh issue list --label scripts --state open --json number,author --jq '.[]|select(.author.is_bot)|.number')
           gh issue create --title "Guiones $(date -u +%F)" --body-file out/issue.md --label scripts --assignee "$GITHUB_REPOSITORY_OWNER"
+          # Yesterday's proposals leave the inbox; /ok still works on a closed issue.
+          for n in $OLD; do gh issue close "$n" --reason "not planned" --comment "Hay una tanda nueva. Igual podés aprobar un guion de esta con /ok."; done
         env: { GH_TOKEN: "${{ github.token }}" }
