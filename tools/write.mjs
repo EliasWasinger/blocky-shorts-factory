@@ -1,7 +1,7 @@
 // Writes short comedy scripts from today's trends: node tools/write.mjs <out.json>   (needs GEMINI_API_KEY and trends/latest.json)
 import fs from 'node:fs'; import { SETS, CAST, MOODS, HEN_MOODS, POSES, EVENTS, validate, compile, seconds } from '../lib/story.js';
 const out = process.argv[2], tr = JSON.parse(fs.readFileSync('trends/latest.json', 'utf8')), sleep = ms => new Promise(r => setTimeout(r, ms));
-const past = fs.readdirSync('stories').filter(f => f.endsWith('.json')).sort().slice(-20).flatMap(f => JSON.parse(fs.readFileSync('stories/' + f, 'utf8')).stories.map(s => s.hook.en)).concat(['POV: you stole the wrong egg', 'POV: you asked your chicken for help']);
+fs.mkdirSync('stories', { recursive: true }); const past = fs.readdirSync('stories').filter(f => f.endsWith('.json')).sort().slice(-20).flatMap(f => JSON.parse(fs.readFileSync('stories/' + f, 'utf8')).stories.map(s => s.hook.en)).concat(['POV: you stole the wrong egg', 'POV: you asked your chicken for help']);
 async function ask(prompt, temperature) {
   for (let i = 0; i < 9; i++) { const m = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'][i % 4]; try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature } }) });
