@@ -2,7 +2,5 @@
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <canvas id="out" width="1080" height="1920"></canvas>
 <script type="module">
-// Episodes with a "stage" block are pure data; the rest have a hand-made scene file.
-const id = new URLSearchParams(location.search).get('ep'), ep = await (await fetch(`/episodes/${id}.json`)).json();
-await import(ep.stage ? '/lib/director.js' : `/scenes/${id}.js`);
+await import('/lib/director.js');
 </script>

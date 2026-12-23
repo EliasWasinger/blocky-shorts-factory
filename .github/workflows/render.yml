@@ -3,9 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       episode: { description: "Episode id (episodes/<id>.json)", required: true, type: string }
+      lang: { description: "Language", required: true, type: choice, options: [es, en], default: es }
 permissions:
   contents: read
-concurrency: { group: "render-${{ inputs.episode }}", cancel-in-progress: true }
+concurrency: { group: "render-${{ inputs.episode }}-${{ inputs.lang }}", cancel-in-progress: true }
 jobs:
   segment:
     runs-on: ubuntu-latest
@@ -18,11 +19,11 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-noto-extra > /dev/null
           npm ci --no-fund && npx playwright install --with-deps chromium > /dev/null
-      - run: node ci.mjs frames "$EP" ${{ matrix.shard }} 4
-        env: { EP: "${{ inputs.episode }}" }
+      - run: node ci.mjs frames "$EP" "$LANG2" ${{ matrix.shard }} 4
+        env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}" }
       - if: matrix.shard == 0
-        run: node ci.mjs audio "$EP"
-        env: { EP: "${{ inputs.episode }}" }
+        run: node ci.mjs audio "$EP" "$LANG2"
+        env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}" }
       - uses: actions/upload-artifact@v4
         with: { name: "part-${{ matrix.shard }}", path: "out/*", retention-days: 1 }
   join:
@@ -35,9 +36,9 @@ jobs:
         with: { pattern: "part-*", path: out, merge-multiple: true }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          node ci.mjs join "$EP" 4
-          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "out/$EP.mp4"
-          ffmpeg -hide_banner -i "out/$EP.mp4" -af volumedetect -vf "blackdetect=d=0.3,freezedetect=n=-60dB:d=1.5" -f null - 2>&1 | grep -E "mean_volume|max_volume|black_start|freeze_start" || true
-        env: { EP: "${{ inputs.episode }}" }
+          node ci.mjs join "$EP" "$LANG2" 4
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact "out/$EP-$LANG2.mp4"
+          ffmpeg -hide_banner -i "out/$EP-$LANG2.mp4" -af volumedetect -vf "blackdetect=d=0.3,freezedetect=n=-60dB:d=1.5" -f null - 2>&1 | grep -E "mean_volume|max_volume|black_start|freeze_start" || true
+        env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}" }
       - uses: actions/upload-artifact@v4
-        with: { name: "${{ inputs.episode }}", path: "out/${{ inputs.episode }}.mp4", retention-days: 5 }
+        with: { name: "${{ inputs.episode }}-${{ inputs.lang }}", path: "out/${{ inputs.episode }}-${{ inputs.lang }}.mp4", retention-days: 5 }

@@ -1,5 +1,5 @@
 // Shared engine for every episode: timeline from voices, subtitles, audio kit, stills and recording.
-import * as T from 'three';
+import * as T from 'three'; import { localize } from '/lib/locale.js';
 export const W = 1080, H = 1920, SR = 48000;
 export const rnd = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -8,8 +8,8 @@ export const prog = (t, a, d) => clamp((t - a) / d);
 export const K = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * ease((t - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); return k.at(-1)[1]; };
 const out = document.getElementById('out'); export const g = out.getContext('2d');
 const qs = new URLSearchParams(location.search);
-export const ep = await (await fetch(`/episodes/${qs.get('ep')}.json`)).json();
-const voiceDir = qs.get('voices') || ep.voices || qs.get('ep');
+export const ep = localize(await (await fetch(`/episodes/${qs.get('ep')}.json`)).json(), qs.get('lang')), lang = ep.lang;
+const voiceDir = `${qs.get('ep')}/${lang}`;
 
 const dec = new OfflineAudioContext(1, 1, SR), clips = {}; export const L = {}, E = {}; let cur = 0;
 for (const l of ep.lines) {
@@ -57,7 +57,7 @@ export function run(renderAtTime, sfx, beats, extra = {}) {
     renderAtTime(0); const stream = new MediaStream([...out.captureStream(30).getVideoTracks(), ...dst.stream.getAudioTracks()]), type = 'video/mp4;codecs=avc1.640028,mp4a.40.2', rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12e6, audioBitsPerSecond: 192e3 }), parts = []; rec.ondataavailable = e => parts.push(e.data);
     rec.start(); const t0 = ac.currentTime + .1; src.start(t0); let frames = 0, last = 0, worst = 0;
     await new Promise(res => { const f = () => { const t = ac.currentTime - t0; if (t >= total) return res(); renderAtTime(Math.max(0, t)); frames++; worst = Math.max(worst, t - last); last = t; requestAnimationFrame(f); }; f(); });
-    await new Promise(r => { rec.onstop = r; rec.stop(); }); await fetch(`/${qs.get('ep')}.mp4`, { method: 'POST', body: new Blob(parts) }); return { total, fps: frames / total, worstGap: worst, peak: pk };
+    await new Promise(r => { rec.onstop = r; rec.stop(); }); await fetch(`/${qs.get('ep')}-${lang}.mp4`, { method: 'POST', body: new Blob(parts) }); return { total, fps: frames / total, worstGap: worst, peak: pk };
   };
   // Offline path used by CI: one JPEG per frame plus the mixed track as WAV.
   window.frame = async t => { renderAtTime(t); return (await blob64(await new Promise(q => out.toBlob(q, 'image/jpeg', .93)))); };

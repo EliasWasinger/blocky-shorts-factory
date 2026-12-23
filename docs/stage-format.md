@@ -6,21 +6,26 @@ An episode with a `stage` block is rendered by `lib/director.js` with no custom 
 
 | Block | Shape |
 |---|---|
-| `set` | `snow-base` (`setOptions.baseX`: where the player base stands) |
-| `actors` | `{type, at:[x,z], face, scale, pose, mood, hidden, color}`; types `nico`, `hen`, `granny`, `chick` |
-| `props` | `{type, at:[x,y,z], hidden, glow}`; types `egg`, `trap` |
+| `set` | Smooth style: `snow-base` (`setOptions`: `baseX`, `sign`), `obby` (platforms at x 5, 8, 11, 14). Pixel style: `ice-cave` (frozen pond at x 5-8), `mine`, `village` |
+| `actors` | `{type, at:[x,z], face, scale, pose, mood, hidden, color}`; types in both styles: `nico`, `rival`, `boss`, `hen`; smooth only: `granny`, `chick`; pixel only: `zombie`, `merchant` |
+| `props` | `{type, at:[x,y,z], hidden, glow}`; types `egg`, `trap`, `jacket`, `block` (`material`, `size`) |
 | `actions` | `[time, who, verb, options]` |
 | `shots` | `[time, type, target or [targets], {offset, follow, settle}]`; leave it out for automatic shots |
-| `hud` | `countdown` (`seconds`), `money` (`value`, `drain:[from,to]`), `text` |
-| `sounds` | `[time, "ding" / "boom" / "rumble" / "pop"]`; verbs already bring their own effects |
+| `hud` | `countdown` (`seconds`), `money` (`value`, `drain:[from,to]`), `text`, `frost` |
+| `sounds` | `[time, "ding" / "boom" / "rumble" / "pop" / "growl" / "hit" / "bonk" / "freeze"]`; verbs already bring their own effects |
 | `quiet`, `fast` | `[[from,to]]`: silence the music on deadpan beats, or speed it up in chases |
 
-**Actor verbs:** `move {to, dur/until, style: run/walk/hop, face}`, `follow {who, offset}`, `face {to}`, `pose {name}`, `mood {name}`,
-`show`, `hide`, `launch`, `outfit {name}`.
-**Poses:** idle, cheer, reach, holdup, cold, flail, dangle, stumble, give. **Moods:** happy, panic, closed, greedy (people);
+**Actor verbs:** `move {to, dur/until, style: run/walk/hop/jump, height, face}`, `follow {who, offset}`, `face {to}`, `pose {name}`, `mood {name}`,
+`show`, `hide`, `launch`, `outfit {name}` (holiday, jacket), `burn {on}`, `freeze {on}`, `encase`.
+**Poses:** idle, cheer, reach, holdup, cold, flail, dangle, stumble, give, dive, facedown. **Moods:** happy, panic, closed, greedy (people);
 deadpan, asleep, awake, chill (hens).
-**Prop verbs:** `hold {who}`, `throw {to, dur, height}`, `drop`, `wobble {until}`, `glow {on}`, `snap`, `show`, `hide`.
+**Prop verbs:** `hold {who, gap}` (on the head), `carry {who, offset}` (in the hands), `throw {to, dur, height}`, `drop`, `wobble {until}`, `glow {on}`, `snap`, `show`, `hide`.
 **Effects:** `shake {k}`, `burst`.
 **Shots:** close, medium, wide, low, chase.
 
 Punchlines need more than two short words: "Tú. Ayer." was misheard, "La pusiste tú. Ayer." was not.
+
+## Languages
+
+`lines` holds the base language (`lang`). `i18n.<lang>` adds `title`, `lines` (by id) and `labels` (HUD and sign texts). A missing line or label
+stops the render. Voices live in `voices/<episode>/<lang>/`. Beats are tied to lines, so each language gets its own timing.

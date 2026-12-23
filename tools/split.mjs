@@ -1,9 +1,9 @@
 // Splits one take per character (lines separated by pauses) into one WAV per line.
-// Usage: node split.mjs <episode> <takesDir> <outDir>
-import fs from 'node:fs';
+// Usage: node tools/split.mjs <episode> <lang> <takesDir> <outDir> [who,who]
+import fs from 'node:fs'; import { localize } from '../lib/locale.js';
 // Caps pauses inside a line at 0.35 s so the comic timing stays tight.
 const squeeze = (pcm, hop, th) => { const out = [], n = hop * 2; let run = 0; for (let i = 0; i < pcm.length; i += n) { const f = pcm.subarray(i, i + n); let q = 0; for (let k = 0; k + 1 < f.length; k += 2) q += (f.readInt16LE(k) / 32768) ** 2; run = Math.sqrt(q / hop) > th ? 0 : run + 1; if (run <= 35) out.push(f); } return Buffer.concat(out); };
-const [ep, src, dst] = process.argv.slice(2), { lines } = JSON.parse(fs.readFileSync(`episodes/${ep}.json`, 'utf8'));
+const [ep, lang, src, dst, only] = process.argv.slice(2), lines = localize(JSON.parse(fs.readFileSync(`episodes/${ep}.json`, 'utf8')), lang).lines.filter(l => !only || only.split(',').includes(l.who));
 fs.mkdirSync(dst, { recursive: true });
 for (const who of new Set(lines.map(l => l.who))) {
   const ids = lines.filter(l => l.who === who), b = fs.readFileSync(`${src}/${who}.wav`);

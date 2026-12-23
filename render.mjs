@@ -1,8 +1,8 @@
-// Usage: node render.mjs stills|video [episode] [t1,t2,...|-] [voicesDir]
+// Usage: node render.mjs stills|video [episode] [t1,t2,...|-] [lang]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 import { execSync } from 'node:child_process'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
-const [mode = 'stills', ep = 'ice-cave', times = '', voices = ''] = process.argv.slice(2);
+const [mode = 'stills', ep = 'ice-cave', times = '', lang = 'es'] = process.argv.slice(2);
 const g = execSync('npm root -g').toString().trim();
 const { chromium } = createRequire(path.join(g, '@playwright/cli/package.json'))('playwright-core');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wav': 'audio/wav' };
@@ -17,7 +17,7 @@ const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--u
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
 p.on('console', m => console.log('[page]', m.text())); const broken = new Promise((_, j) => p.on('pageerror', e => j(Error(e.message)))); broken.catch(e => console.log('[error]', e.message));
 try {
-  await p.goto(`http://127.0.0.1:${srv.address().port}/${ep === "ice-cave" ? "scene" : "page"}.html?ep=${ep}${voices && '&voices=' + voices}`);
+  await p.goto(`http://127.0.0.1:${srv.address().port}/page.html?ep=${ep}&lang=${lang}`);
   await Promise.race([p.waitForFunction(() => window.ready, null, { timeout: 60000 }), broken]);
   console.log(JSON.stringify(await p.evaluate(() => ({ total, gpu: gpuName, starts: L }))));
   if (mode === 'video') console.log(JSON.stringify(await p.evaluate(() => record())));

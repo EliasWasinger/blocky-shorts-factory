@@ -1,0 +1,25 @@
+name: Generate voices
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode id", required: true, type: string }
+      lang: { description: "Language", required: true, type: choice, options: [es, en], default: es }
+      who: { description: "Only these characters (comma separated), empty for all", required: false, type: string, default: "" }
+permissions:
+  contents: write
+concurrency: { group: voices, cancel-in-progress: false }
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { EP: "${{ inputs.episode }}", LANG2: "${{ inputs.lang }}", WHO: "${{ inputs.who }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          [[ "$EP" =~ ^[a-z0-9-]+$ && "$WHO" =~ ^[a-z,]*$ ]] || { echo "bad input"; exit 1; }
+          node tools/voices.mjs "$EP" "$LANG2" $WHO
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "voices/$EP/$LANG2" && git diff --cached --quiet || git commit -m "Add $LANG2 voices for $EP"
+          git pull --rebase --autostash && git push
