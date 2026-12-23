@@ -9,7 +9,7 @@ export const K = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i
 const out = document.getElementById('out'); export const g = out.getContext('2d');
 const qs = new URLSearchParams(location.search);
 export const ep = localize(await (await fetch(`/episodes/${qs.get('ep')}.json`)).json(), qs.get('lang')), lang = ep.lang;
-const voiceDir = `${qs.get('ep')}/${lang}`;
+const voiceDir = `${ep.voices || qs.get('ep')}/${lang}`;
 
 const dec = new OfflineAudioContext(1, 1, SR), clips = {}; export const L = {}, E = {}; let cur = 0;
 for (const l of ep.lines) {
@@ -29,9 +29,11 @@ export function subtitles(t, colors) {
   const n = ch.reduce((a, c) => a + c.length + 2, 0), d = E[l.id] - L[l.id]; let at = L[l.id];
   for (let i = 0; i < ch.length; i++) { const e = at + d * (ch[i].length + 2) / n; if (t < e || i === ch.length - 1) { txt(ch[i].toUpperCase(), W / 2, 1400, 100, colors[l.who], .82 + .18 * ease((t - at) / .1)); break; } at = e; }
 }
+// Hook: the joke's premise, on screen for the whole Short, like most top videos of the niche.
+export function hook(t, text) { const lines = text.split('\n'), s = .85 + .15 * ease(t / .15); lines.forEach((l, i) => txt(l, W / 2, 235 + i * 88, 70, '#fff', s)); }
 export function title(t, lines, until) { if (t >= until) return; const s = .8 + .2 * ease(t / .2); txt(lines[0], W / 2, 300, 88, '#fff', s); txt(lines[1], W / 2, 415, 118, '#ffd93b', s); }
 
-export function makeRenderer() { const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; return r; }
+export function makeRenderer() { const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; return r; }
 export const canvasTex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 async function mix(sfx) {

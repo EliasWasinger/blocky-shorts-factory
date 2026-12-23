@@ -1,0 +1,142 @@
+{
+ "id": "wrong-egg",
+ "voices": "steal-egg",
+ "lang": "es",
+ "title": [
+  "ROBÉ EL HUEVO",
+  "MÁS RARO"
+ ],
+ "hook": "POV: robaste el\nhuevo equivocado 💀",
+ "tail": 1.9,
+ "lines": [
+  {
+   "id": "n1",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¡El huevo más raro del juego! ¡Me lo robo!"
+  },
+  {
+   "id": "c1",
+   "who": "clota",
+   "gap": 0.15,
+   "text": "Tiene guardiana."
+  },
+  {
+   "id": "n2",
+   "who": "nico",
+   "gap": 0.2,
+   "text": "¿Qué guardiana? No veo a nadie."
+  },
+  {
+   "id": "a1",
+   "who": "abuela",
+   "gap": 1.05,
+   "text": "¿Quién toca mi huevo?"
+  },
+  {
+   "id": "n3",
+   "who": "nico",
+   "gap": 0.15,
+   "text": "¡Corre! ¡Corre! ¡Corre!"
+  },
+  {
+   "id": "c2",
+   "who": "clota",
+   "gap": 0.2,
+   "text": "Te presento a mi abuela."
+  },
+  {
+   "id": "n4",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¿Tu abuela?"
+  }
+ ],
+ "cast": {
+  "nico": [
+   "Puck",
+   "An over-excited young gamer, high energy, fast, very expressive. Greedy excitement about the egg and the money; the running, trap and last lines are screamed in comic panic."
+  ],
+  "clota": [
+   "Kore",
+   "An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace."
+  ],
+  "abuela": [
+   "Gacrux",
+   "A gigantic grandmother hen. First line: slow, deep, terrifying and menacing. Second line: instantly a sweet, loving, cheerful grandma."
+  ]
+ },
+ "i18n": {
+  "en": {
+   "title": [
+    "I STOLE THE",
+    "RAREST EGG"
+   ],
+   "hook": "POV: you stole the\nwrong egg 💀",
+   "lines": {
+    "n1": "The rarest egg in the game! I'm stealing it!",
+    "c1": "It has a guardian.",
+    "n2": "What guardian? I don't see anyone.",
+    "a1": "Who is touching my egg?",
+    "n3": "Run! Run! Run!",
+    "c2": "Meet my grandma.",
+    "n4": "Your grandma?"
+   },
+   "labels": {
+    "ATRAPADO": "TRAPPED",
+    "BASE DE NICO": "NICO'S BASE"
+   }
+  }
+ },
+ "stage": {
+    "set": "snow-base",
+    "setOptions": {"baseX":30,"sign":""},
+    "actors": {"nico":{"type":"nico","at":[-0.45,0.1],"face":0.7,"pose":"reach","color":"#ffd93b"},"clota":{"type":"hen","at":[2.65,0.4],"face":-0.12,"mood":"deadpan","color":"#ffffff"},"abuela":{"type":"granny","at":[0.7,-3.6],"scale":4.3,"mood":"asleep","color":"#e3a6ff"}},
+    "props": {"egg":{"type":"egg","at":[0.85,0.75,0.1],"glow":true},"trap":{"type":"trap","at":[30,0.02,0.3]}},
+    "beats": {"grab":"c1.end+0.02","wake":"n2.end+0.2","caught":"n4.end+0.1","turn":"n4.end+0.75"},
+    "actions": [
+      ["n1","nico","mood",{"name":"greedy"}],
+      ["n1.end-1","nico","pose",{"name":"cheer"}],
+      ["n1.end-1","nico","face",{"to":0.1}],
+      ["grab","egg","hold",{"who":"nico"}],
+      ["grab","egg","glow",{"on":false}],
+      ["grab","nico","pose",{"name":"holdup"}],
+      ["n2","nico","mood",{"name":"smug"}],
+      ["wake+0.3","abuela","mood",{"name":"awake"}],
+      ["wake+0.3","abuela","shake",{"k":0.08}],
+      ["wake+0.5","nico","mood",{"name":"shock"}],
+      ["n3-0.02","nico","mood",{"name":"panic"}],
+      ["n3","nico","move",{"to":[30,0.1],"until":"caught","style":"run","face":1.05}],
+      ["n3","clota","follow",{"who":"nico","offset":[1.15,0.7],"face":1.2}],
+      ["n3","abuela","follow",{"who":"nico","offset":[-4,-1],"face":1.1}],
+      ["c2-0.15","clota","face",{"to":0.35}],
+      ["c2.end","clota","face",{"to":1.2}],
+      ["n4-0.1","nico","face",{"to":0.4}],
+      ["n4-0.05","nico","mood",{"name":"shock"}],
+      ["caught","trap","snap"],
+      ["caught","egg","throw",{"to":[31.4,0.52,0.8],"dur":0.7}],
+      ["caught","nico","pose",{"name":"dangle"}],
+      ["caught","nico","face",{"to":0.1}],
+      ["caught","nico","mood",{"name":"cry"}],
+      ["caught","clota","move",{"to":[32.2,0.5],"dur":0.3,"style":"walk","face":-0.2}],
+      ["caught","abuela","move",{"to":[29.4,-3.2],"dur":0.02,"style":"walk","face":0.08}],
+      ["turn","abuela","shake",{"k":0.16}]
+    ],
+    "shots": [
+      [0,"medium","nico",{"offset":[0.65,-0.1,0.3]}],
+      ["c1-0.08","close","clota"],
+      ["n2-0.12","close","nico",{"offset":[0.1,0.35,0.3],"tilt":0.05}],
+      ["wake","wide",["nico","abuela"]],
+      ["wake+0.5","extreme","nico"],
+      ["a1-0.08","low","abuela",{"offset":[-0.4,0,0.2],"punch":0.2,"tilt":-0.07}],
+      ["n3-0.05","chase","nico",{"tilt":0.05}],
+      ["c2-0.08","close","clota",{"follow":true,"offset":[0.35,0,0.3]}],
+      ["n4-0.05","extreme","nico",{"follow":true,"offset":[0.5,0.1,0.35],"tilt":0.08}],
+      ["caught","medium","nico",{"settle":0.1,"offset":[0.3,0,0.5]}],
+      ["turn","wide",["nico","abuela"],{"punch":0.25,"offset":[0,0.2,0]}]
+    ],
+    "sounds": [["wake","rumble"],["wake+0.5","boom"],["turn","boom"],["turn","rumble"]],
+    "quiet": [["c1-0.1","n2-0.1"],["wake-0.1","n3"],["c2-0.1","c2.end+0.1"],["caught","end"]],
+    "fast": [["n3","caught"]]
+  }
+}
