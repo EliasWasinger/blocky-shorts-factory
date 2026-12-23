@@ -13,9 +13,9 @@ if (mode === 'join') {
   const srv = http.createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = path.join(root, decodeURIComponent(u.pathname)); if (q.method === 'POST') return q.pipe(fs.createWriteStream(out(path.basename(u.pathname)))).on('finish', () => r.end()); if (!f.startsWith(root + path.sep) || !fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', types[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1');
   await new Promise(r => srv.once('listening', r));
   const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await br.newPage({ viewport: { width: 1080, height: 1920 } }); let bad = 0;
-  p.on('pageerror', e => { bad++; console.log('[error]', e.message); });
+  const broken = new Promise((_, j) => p.on('pageerror', e => { bad++; j(Error(e.message)); })); broken.catch(e => console.log('[error]', e.message));
   try {
-    await p.goto(`http://127.0.0.1:${srv.address().port}/page.html?ep=${ep}`); await p.waitForFunction(() => window.ready, null, { timeout: 90000 }); const total = await p.evaluate(() => window.total);
+    await p.goto(`http://127.0.0.1:${srv.address().port}/page.html?ep=${ep}`); await Promise.race([p.waitForFunction(() => window.ready, null, { timeout: 90000 }), broken]); const total = await p.evaluate(() => window.total);
     if (mode === 'audio') { fs.writeFileSync(out('audio.wav'), Buffer.from(await p.evaluate(() => mixWav()), 'base64')); console.log('audio', total.toFixed(2) + 's'); }
     else { const n = Math.ceil(total * FPS), from = Math.floor(n * a / b), to = Math.floor(n * (+a + 1) / b), t0 = Date.now();
       const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'faster', '-crf', '18', '-pix_fmt', 'yuv420p', out(`seg-${a}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] }), done = new Promise((r, j) => ff.on('exit', c => c ? j(Error('ffmpeg ' + c)) : r()));

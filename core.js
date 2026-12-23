@@ -7,8 +7,9 @@ export const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 export const prog = (t, a, d) => clamp((t - a) / d);
 export const K = (t, k) => { if (t <= k[0][0]) return k[0][1]; for (let i = 1; i < k.length; i++) if (t < k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * ease((t - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); return k.at(-1)[1]; };
 const out = document.getElementById('out'); export const g = out.getContext('2d');
-const qs = new URLSearchParams(location.search), voiceDir = qs.get('voices') || qs.get('ep');
+const qs = new URLSearchParams(location.search);
 export const ep = await (await fetch(`/episodes/${qs.get('ep')}.json`)).json();
+const voiceDir = qs.get('voices') || ep.voices || qs.get('ep');
 
 const dec = new OfflineAudioContext(1, 1, SR), clips = {}; export const L = {}, E = {}; let cur = 0;
 for (const l of ep.lines) {
@@ -44,7 +45,7 @@ async function mix(sfx) {
   return c.startRendering();
 }
 const blob64 = b => new Promise(q => { const f = new FileReader(); f.onload = () => q(f.result.split(',')[1]); f.readAsDataURL(b); });
-export function run(renderAtTime, sfx, beats) {
+export function run(renderAtTime, sfx, beats, extra = {}) {
   window.sheet = async times => {
     times ??= beats; const n = 8, c = document.createElement('canvas'), w = 240, h = 427; c.width = w * n; c.height = h * Math.ceil(times.length / n); const x = c.getContext('2d');
     times.forEach((t, i) => { renderAtTime(t); x.drawImage(out, (i % n) * w, Math.floor(i / n) * h, w, h); x.fillStyle = '#f0f'; x.font = '16px Arial'; x.fillText(t.toFixed(1), (i % n) * w + 5, Math.floor(i / n) * h + 18); });
@@ -56,12 +57,12 @@ export function run(renderAtTime, sfx, beats) {
     renderAtTime(0); const stream = new MediaStream([...out.captureStream(30).getVideoTracks(), ...dst.stream.getAudioTracks()]), type = 'video/mp4;codecs=avc1.640028,mp4a.40.2', rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12e6, audioBitsPerSecond: 192e3 }), parts = []; rec.ondataavailable = e => parts.push(e.data);
     rec.start(); const t0 = ac.currentTime + .1; src.start(t0); let frames = 0, last = 0, worst = 0;
     await new Promise(res => { const f = () => { const t = ac.currentTime - t0; if (t >= total) return res(); renderAtTime(Math.max(0, t)); frames++; worst = Math.max(worst, t - last); last = t; requestAnimationFrame(f); }; f(); });
-    await new Promise(r => { rec.onstop = r; rec.stop(); }); await fetch(`/${voiceDir}.mp4`, { method: 'POST', body: new Blob(parts) }); return { total, fps: frames / total, worstGap: worst, peak: pk };
+    await new Promise(r => { rec.onstop = r; rec.stop(); }); await fetch(`/${qs.get('ep')}.mp4`, { method: 'POST', body: new Blob(parts) }); return { total, fps: frames / total, worstGap: worst, peak: pk };
   };
   // Offline path used by CI: one JPEG per frame plus the mixed track as WAV.
   window.frame = async t => { renderAtTime(t); return (await blob64(await new Promise(q => out.toBlob(q, 'image/jpeg', .93)))); };
   window.mixWav = async () => { const a = await mix(sfx), l = a.getChannelData(0), rr = a.getChannelData(1); let pk = 0; for (const v of l) pk = Math.max(pk, Math.abs(v)); const n = l.length, w = new DataView(new ArrayBuffer(44 + n * 4)), str = (o, x) => [...x].forEach((c, i) => w.setUint8(o + i, c.charCodeAt(0)));
     str(0, 'RIFF'); w.setUint32(4, 36 + n * 4, true); str(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 2, true); w.setUint32(24, SR, true); w.setUint32(28, SR * 4, true); w.setUint16(32, 4, true); w.setUint16(34, 16, true); str(36, 'data'); w.setUint32(40, n * 4, true);
     const k = .89 / pk * 32767; for (let i = 0; i < n; i++) { w.setInt16(44 + i * 4, clamp(l[i] * k, -32767, 32767), true); w.setInt16(46 + i * 4, clamp(rr[i] * k, -32767, 32767), true); } return blob64(new Blob([w])); };
-  Object.assign(window, { renderAtTime, total, L, gpuName: '', ready: true });
+  Object.assign(window, { renderAtTime, total, L, gpuName: '', ...extra, ready: true });
 }
