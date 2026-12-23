@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-23",
+ "stories": [
+  {
+   "id": "crash-hill-meds",
+   "trend": "Crash Down a Hill ⛰️",
+   "why": "Se lanza por dinero fácil y la medicina cuesta más de lo que ganó.",
+   "set": "mine",
+   "cast": [
+    "nico",
+    "hen",
+    "merchant"
+   ],
+   "hook": {
+    "es": "POV: caes para ganar dinero fácil 💀",
+    "en": "POV: you fall to make quick money 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Caerme de esta montaña me da dinero!",
+     "en": "Falling off this mountain gives me money!",
+     "mood": "happy",
+     "pose": "cheer",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "merchant",
+     "es": "¡Eso dolió! Toma tu recompensa.",
+     "en": "That hurt! Take your reward.",
+     "mood": "happy",
+     "event": {
+      "type": "money",
+      "who": "merchant",
+      "value": 5
+     }
+    },
+    {
+     "who": "nico",
+     "es": "¡Valió la pena! ¡Soy rico!",
+     "en": "It was worth it! I'm rich!",
+     "mood": "greedy",
+     "pose": "cheer"
+    },
+    {
+     "who": "hen",
+     "es": "Ganaste exactamente cinco monedas.",
+     "en": "You earned exactly five coins.",
+     "mood": "deadpan",
+     "react": "nico"
+    },
+    {
+     "who": "nico",
+     "es": "¡Puedo comprar la espada legendaria!",
+     "en": "I can buy the legendary sword!",
+     "mood": "happy"
+    },
+    {
+     "who": "merchant",
+     "es": "La curación cuesta seis monedas.",
+     "en": "The healing costs six coins.",
+     "mood": "smug",
+     "event": {
+      "type": "lose",
+      "who": "nico",
+      "value": 5
+     }
+    }
+   ],
+   "score": 8.5,
+   "note": "El ritmo es excelente, aunque la reacción final podría ser más cortante."
+  },
+  {
+   "id": "skinwalker-dishes",
+   "trend": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+   "why": "Creen que es un monstruo imitador, pero conoce secretos reales de la casa.",
+   "set": "village",
+   "cast": [
+    "nico",
+    "hen",
+    "zombie"
+   ],
+   "hook": {
+    "es": "POV: tu amigo actúa muy raro hoy 💀",
+    "en": "POV: your friend is acting weird today 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Un monstruo copió la voz de Clota!",
+     "en": "A monster copied Clota's voice!",
+     "mood": "panic",
+     "pose": "flail"
+    },
+    {
+     "who": "zombie",
+     "es": "¡Hola Nico! Dame tu galleta favorita.",
+     "en": "Hi Nico! Give me your favorite cookie.",
+     "mood": "happy"
+    },
+    {
+     "who": "hen",
+     "es": "Esa no soy yo. Mi voz es elegante.",
+     "en": "That's not me. My voice is elegant.",
+     "mood": "deadpan"
+    },
+    {
+     "who": "nico",
+     "es": "¡Dime algo que solo Clota sabría!",
+     "en": "Tell me something only Clota would know!",
+     "mood": "angry"
+    },
+    {
+     "who": "zombie",
+     "es": "No lavaste tu plato hoy.",
+     "en": "You didn't do your dishes today.",
+     "mood": "closed",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "hen",
+     "es": "Un momento... sí soy yo.",
+     "en": "Wait a minute... that is me.",
+     "mood": "chill"
+    }
+   ],
+   "score": 7,
+   "note": "La transición del chiste requiere atención para que el giro final se entienda al instante."
+  }
+ ]
+}
