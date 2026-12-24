@@ -1,223 +1,216 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "sources": {
   "roblox": 14,
   "minecraft": 4
  },
  "roblox": [
   {
-   "name": "THE BLEAK",
-   "players": 75008,
+   "name": "Fisch🎄[NOW]",
+   "players": 834851,
+   "genre": "Simulation",
+   "lists": [
+    "Top Playing Now #3",
+    "Top Revisited #8"
+   ],
+   "growth": 4.87,
+   "about": "🦈 Welcome to Fisch 🦈 Dive into Fisch, the ultimate fishing adventure where exploration and progression are yours to control. Cast your line to catch rare and unique fish, each with 400,000+ possible variations. Explore a growing world with your trusty rod, and maybe even reel in some new friends along the way! [How To Fish] • Hold down to cast your bobber • Await a bite. You can \"shake\" your rod to attract fish fas",
+   "created": "2024-03-13",
+   "updated": "2026-12-24",
+   "score": 8.81
+  },
+  {
+   "name": "911 operator simulator",
+   "players": 20437,
+   "genre": "Simulation",
+   "lists": [
+    "Top Trending #57"
+   ],
+   "growth": 4.57,
+   "about": "911 operator allow you to become a operator of emergency response Answer calls, send police, firefighters, ambulance, wherever needed Manage your units and your budget Most of voices are AI We are hiring voice actors to replace some AI calls by real ones, join the community server",
+   "created": "2026-11-05",
+   "updated": "2026-12-24",
+   "score": 8.3
+  },
+  {
+   "name": "[☠️] Blox Fruits",
+   "players": 1056162,
+   "genre": "RPG",
+   "lists": [
+    "Top Playing Now #1",
+    "Top Revisited #25"
+   ],
+   "growth": 2.86,
+   "about": "☠️ MYTHICAL VENOM REWORK + Holiday Event ❄️ Welcome to Blox Fruits! Become a master swordsman or a powerful blox fruit user as you train to become the strongest player to ever live. You can choose to fight against tough enemies or have powerful boss battles while sailing across the ocean to find hidden secrets. Current level cap: 3000 Current fruits in the game: Rocket, Spin, Blade, Spring, Bomb, Smoke, Spike, Flame,",
+   "created": "2019-01-16",
+   "updated": "2026-12-24",
+   "score": 8.14
+  },
+  {
+   "name": "[👽] The Last Train [Anomaly]",
+   "players": 34113,
    "genre": "Survival",
+   "lists": [
+    "Top Trending #96",
+    "Up-and-Coming #79",
+    "Top Playing Now #62",
+    "Fun with Friends #11"
+   ],
+   "growth": 1.64,
+   "about": "🚂 Keep your train moving and survive the monsters hunting it! Play with friends, feed the furnace, fight them off and see how far you can get. 👽 THE PORTAL IS OPEN! (Season 1) 🚂 Ride the train 🔥 Keep the furnace burning 👀 Get rid of strange passengers 🌵 Survive the wild west 🌅 Can your crew make it to the last station?",
+   "created": "2026-11-23",
+   "updated": "2026-12-24",
+   "score": 7.95
+  },
+  {
+   "name": "Siren: INVASION",
+   "players": 38581,
+   "genre": "Action",
+   "lists": [
+    "Top Trending #28",
+    "Up-and-Coming #53",
+    "Top Playing Now #54",
+    "Fun with Friends #96"
+   ],
+   "growth": 1.49,
+   "about": "SIREN: INVASION Three nights ago, something fell from the sky over the hills outside Ashford County. It is taller than the buildings, it imitates what it hears, and it is listening for you. Survival depends on staying out of its sight. Choose your role: Survivor: No weapons. Hide and move carefully. Military: Rifles, armoured vehicles and air support. Kill it. Siren: Take control of the thing everyone is running from",
+   "created": "2026-12-04",
+   "updated": "2026-12-24",
+   "score": 7.86
+  },
+  {
+   "name": "The Strongest Battlegrounds",
+   "players": 108002,
+   "genre": "Action",
    "lists": [
     "Top Trending #1",
-    "Up-and-Coming #2",
-    "Top Playing Now #27",
-    "Fun with Friends #48"
+    "Top Playing Now #17",
+    "Fun with Friends #72",
+    "Top Revisited #26"
    ],
-   "growth": null,
-   "about": "☣️ Welcome to the SCP-facility Survivors: Shut the gates, keep it contained and don't get caught! The Bleak: Kill them all, leave no one standing. Do whatever it takes. 💻 | All Devices 👥 | 2-10 players 🌐 | 18 Languages Inspired by SCP-096, aka The Shy Guy.",
-   "created": "2026-12-06",
-   "updated": "2026-12-23",
-   "score": 7.58
+   "growth": 1,
+   "about": "Train & fight others to be the strongest. 📱💻🎮 You can play on any device. (CONSOLE, PC, MOBILE) ⭐ Please consider liking and favoriting the game for more updates. 🖥️ Controls G - ultimate mode F - block Q - dash Q (while ragdolled) - ragdoll cancel/evasive Double Tap W - run Left Click - punch B - emote wheel 🏆 \"Best Fighting Experience\" Innovation Awards '24 This game includes randomized rewards (emotes and spi",
+   "created": "2022-08-02",
+   "updated": "2026-12-24",
+   "score": 7.73
   },
   {
-   "name": "GOOF [HORROR]",
-   "players": 52980,
-   "genre": "Survival",
-   "lists": [
-    "Top Trending #3",
-    "Up-and-Coming #7",
-    "Top Playing Now #38",
-    "Fun with Friends #8"
-   ],
-   "growth": null,
-   "about": "The Grand Hollow Hotel opened its doors with every room booked. By morning, not one guest checked out. The staff were never found, and the front desk bell has not ringed since. And yet, the lights on the top floor still come on at night. Something walks the halls below. Take the elevator down with your crew. And stop whatever is causing this trouble. Then try to leave. - Up to 4 players. Chapter 1 of The Grand Hollow",
-   "created": "2026-11-28",
-   "updated": "2026-12-23",
-   "score": 7.42
-  },
-  {
-   "name": "🎁Road to Area 51",
-   "players": 99642,
-   "genre": "Adventure",
-   "lists": [
-    "Up-and-Coming #12",
-    "Top Playing Now #19",
-    "Fun with Friends #17"
-   ],
-   "growth": null,
-   "about": "The aliens took the city in one night. The emergency broadcast gave one order: get to Area 51. Pile your crew onto an old flatbed truck and drive 51 miles of open road, from quiet farm towns to the alien desert. 🚚 Keep the truck fueled and upgrade it on the way 🔍 Search houses, cars and roadside stops for loot 💰 Sell your finds in town for better gear 👽 Fight off aliens and giant monsters, day and night 🎖️ Unloc",
-   "created": "2026-11-15",
-   "updated": "2026-12-23",
-   "score": 7.4
-  },
-  {
-   "name": "Thrift Off!",
-   "players": 91031,
-   "genre": "Roleplay & Avatar Sim",
-   "lists": [
-    "Top Trending #4",
-    "Up-and-Coming #5",
-    "Top Playing Now #20"
-   ],
-   "growth": null,
-   "about": "Welcome to Thrift Off 👚 HOW TO PLAY: 👗 THRIFT for clothing! 🆚 COMPETE for the best board using your clothing 🏆 WIN rounds to earn cash and grow your collection! Join the community for updates 💓 adding new styles every few days!",
-   "created": "2026-11-29",
-   "updated": "2026-12-23",
-   "score": 7.36
-  },
-  {
-   "name": "Crash Down a Hill ⛰️",
-   "players": 42521,
+   "name": "[❄️] Crash Down a Hill ⛰️",
+   "players": 47442,
    "genre": "Simulation",
    "lists": [
     "Top Trending #9",
     "Up-and-Coming #3",
-    "Top Playing Now #48",
+    "Top Playing Now #44",
     "Fun with Friends #84"
    ],
-   "growth": null,
+   "growth": 1.12,
    "about": "Welcome to Crash Down a Hill! Drive down massive hills, break your bones, and watch your car get destroyed with realistic crash physics! The more destruction you cause, the more cash you earn. 💥 Crash your car into pieces! 🦴 Break bones with ragdoll physics! 💵 Earn cash from every crash! 🔧 Upgrade your stats for even crazier crashes! 🏎️ Unlock new and cooler cars! 🌎 Discover new worlds and massive hills! 👍 Lik",
    "created": "2026-11-25",
-   "updated": "2026-12-23",
-   "score": 7.33
+   "updated": "2026-12-24",
+   "score": 7.54
   },
   {
-   "name": "❄️[DUELS] Murderers VS Sheriffs",
-   "players": 84844,
-   "genre": "Action",
+   "name": "Throw An Egg Into Space",
+   "players": 96578,
+   "genre": "Simulation",
    "lists": [
-    "Top Trending #54",
-    "Top Playing Now #23",
-    "Fun with Friends #73"
+    "Top Trending #10",
+    "Top Playing Now #19"
    ],
-   "growth": null,
-   "about": "Welcome to [DUELS] Murderers VS Sheriffs Duel, improve your aim and have fun WARNING: Exploits or cheating of any kind is bannable Tags: 1vs1, 2vs2, 3vs3",
-   "created": "2025-02-09",
-   "updated": "2026-12-21",
-   "score": 7.33
+   "growth": 1.29,
+   "about": "Welcome to Throw An Egg Into Space! How to Play: 🥚 Throw your egg as high as you can 🎯 Tap the meter at the top for a PERFECT throw 🐣 Every egg lands and hatches a pet 💰 Put pets in your pen to earn cash 💪 Lift curl bars to gain Strength 🚀 Reach new arenas: the Moon, the Sun, the Universe and beyond 🎁 Join our community server for exclusive codes! 👍 LIke the game for more codes!",
+   "created": "2026-11-10",
+   "updated": "2026-12-24",
+   "score": 7.45
   },
   {
-   "name": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
-   "players": 55969,
+   "name": "Steal An Egg",
+   "players": 854328,
+   "genre": "Simulation",
+   "lists": [
+    "Top Playing Now #2"
+   ],
+   "growth": 2.2,
+   "about": "🥚 Welcome to Steal An Egg! How to Play: 🥚 Steal eggs from pets 🐣 Hatch eggs to collect rare pets 💰 Earn money from your pets ⬆️ Upgrade your treadmill and base 🏃 Train on the treadmill to gain Speed 🥷 Steal eggs from other players ✨ Discover rarer eggs, pets, sizes, and mutations! 🎮 Supports Desktop, Console, Mobile, and Tablet players",
+   "created": "2026-07-25",
+   "updated": "2026-12-23",
+   "score": 7.37
+  },
+  {
+   "name": "THE BLEAK",
+   "players": 64168,
    "genre": "Survival",
    "lists": [
-    "Top Trending #8",
-    "Top Playing Now #36",
-    "Fun with Friends #9"
+    "Top Trending #2",
+    "Up-and-Coming #1",
+    "Top Playing Now #31",
+    "Fun with Friends #48"
    ],
-   "growth": null,
-   "about": "Your friend is acting different... Grab loot, ride the elevator down. But something in here can copy your friends, even their VOICE. 🎧 Headphones recommended 🎙️ Best with friends and voice chat by @specialJan💙",
-   "created": "2026-10-30",
-   "updated": "2026-12-23",
+   "growth": 0.86,
+   "about": "☣️ Welcome to the SCP-facility Survivors: Shut the gates, keep it contained and don't get caught! The Bleak: Kill them all, leave no one standing. Do whatever it takes. 💻 | All Devices 👥 | 2-10 players 🌐 | 18 Languages Inspired by SCP-096, aka The Shy Guy.",
+   "created": "2026-12-06",
+   "updated": "2026-12-24",
+   "score": 7.29
+  },
+  {
+   "name": "[DAY 24 🎁] Adopt Me!",
+   "players": 505804,
+   "genre": "Roleplay & Avatar Sim",
+   "lists": [
+    "Top Playing Now #5",
+    "Top Revisited #38"
+   ],
+   "growth": 1.8,
+   "about": "Adopt and raise 🐶🦄👶, trade and collect legendary pets, build your dream home, and roleplay with friends! 🎄 Christmas Celebrations! 🎄 🦄 Adopt an Aurelicorn! 🎁 Unwrap your presents! 😇 Adopt an Angelic Mistletroll & more! Be FIRST 🏆 To experience new updates by pressing 🔔NOTIFY. Meet the founders! NewFissy - Tech Director Bethink - Creative Director Find out more about Uplift Games, our policies and creative a",
+   "created": "2017-07-14",
+   "updated": "2026-12-24",
    "score": 7.15
   },
   {
-   "name": "Horror One Block [GUNS]",
-   "players": 26575,
-   "genre": "Survival",
-   "lists": [
-    "Top Trending #29",
-    "Up-and-Coming #42",
-    "Top Playing Now #74",
-    "Fun with Friends #19"
-   ],
-   "growth": null,
-   "about": "DAILY MONSTERS - A new daily roster of monsters appear everyday, check daily to see the new ones! Start on ONE block. Survive the NIGHT. Mine your block to grow your island, find guns and craft gear. When night falls, the monsters come. Playable on 🖥️ PC, 📱 mobile, and 🎮 console",
-   "created": "2026-11-30",
-   "updated": "2026-12-23",
-   "score": 7.12
-  },
-  {
-   "name": "Siren: INVASION",
-   "players": 25950,
-   "genre": "Action",
-   "lists": [
-    "Top Trending #28",
-    "Up-and-Coming #40",
-    "Top Playing Now #75",
-    "Fun with Friends #96"
-   ],
-   "growth": null,
-   "about": "SIREN: INVASION Three nights ago, something fell from the sky over the hills outside Ashford County. It is taller than the buildings, it imitates what it hears, and it is listening for you. Survival depends on staying out of its sight. Choose your role: Survivor: No weapons. Hide and move carefully. Military: Rifles, armoured vehicles and air support. Kill it. Siren: Take control of the thing everyone is running from",
-   "created": "2026-12-04",
-   "updated": "2026-12-23",
-   "score": 7.11
-  },
-  {
-   "name": "Ragdoll Prison (MULTIPLAYER)",
-   "players": 44711,
+   "name": "Clean a Pool!💦",
+   "players": 31241,
    "genre": "Simulation",
    "lists": [
-    "Top Trending #11",
-    "Up-and-Coming #21",
-    "Top Playing Now #44"
+    "Up-and-Coming #46",
+    "Top Playing Now #65",
+    "Fun with Friends #49"
    ],
-   "growth": null,
-   "about": "Ragdoll Prison is a physics-driven prison sandbox. Play the story solo, or open ONLINE after the tutorial to share the island and the city with other players. Every punch lands on a wobbly ragdoll that reacts to where it was hit: inmates stagger, see stars, limp to the infirmary and remember who started it. Life on Irongate Island: roll call, meals, yard, work shifts and lights-out. Join a gang, learn a fighting styl",
-   "created": "2026-12-02",
-   "updated": "2026-12-23",
-   "score": 7.05
-  },
-  {
-   "name": "[👻] Reverse Tower Defense",
-   "players": 44102,
-   "genre": "Strategy",
-   "lists": [
-    "Top Trending #12",
-    "Up-and-Coming #17",
-    "Top Playing Now #45"
-   ],
-   "growth": null,
-   "about": "You've defended the base a thousand times. Now it's your turn to destroy it. In Reverse TD, the towers are the enemy. Build your squad, send your units down the path and take down the Main Base before your energy runs out. ⚔️ Collect and upgrade lots of unique units 🗺️ Conquer maps with rising difficulty 🌳 Unlock powerful upgrades in the Skill Tree 🏆 Earn titles and climb the leaderboards 🤝 Team up with friends a",
-   "created": "2026-12-01",
-   "updated": "2026-12-23",
-   "score": 7.04
-  },
-  {
-   "name": "💰 Sneaky Thief",
-   "players": 43392,
-   "genre": "Simulation",
-   "lists": [
-    "Top Trending #22",
-    "Top Playing Now #46",
-    "Fun with Friends #22"
-   ],
-   "growth": null,
-   "about": "🕵️ SNEAKY THIEF The neighborhood is asleep. How many houses can you rob before you get caught? 🏠 Break into houses, steal valuables, and get out before the residents catch you! 👀 Watch the residents and keep your noise down. 🔓 Pick locks and search rooms for the best loot. 💰 Bring your haul back to the hideout to cash in. 🛠️ Upgrade your tools, skills, and distract residents with decoys. Plot and practice for y",
-   "created": "2026-11-05",
-   "updated": "2026-12-22",
-   "score": 7.04
-  },
-  {
-   "name": "Shinobi Origins [UPDATE 1] ",
-   "players": 42080,
-   "genre": "RPG",
-   "lists": [
-    "Top Trending #21",
-    "Up-and-Coming #20",
-    "Top Playing Now #49"
-   ],
-   "growth": null,
-   "about": "Level Cap: 200 📱🎮 Full Mobile and Console Support! ⚔️ Master unique fighting styles, unlock powerful abilities, and build your own path. 🔥 Discover rare Bloodlines, awaken new powers, and become stronger. 👹 Defeat powerful bosses, complete missions, and collect rare weapons. 🌎 Explore the world, uncover secrets, and challenge other players. 🏆 Train, evolve, and prove that you are among the strongest. Your journ",
-   "created": "2026-10-28",
+   "growth": 1.09,
+   "about": "Grab your skimmer and turn a messy pool into sparkling blue water! Scoop up floating trash, scrub away grime, and dive for lost treasures. Keep an eye out for the little yellow duck! 🐤 🧽 Clean pools across different maps 🔎 Discover lost items beneath the surface 🪙 Earn Coins and upgrade your cleaning tools From backyard pools to bigger cleanup jobs, there’s always another pool to make shine.",
+   "created": "2026-11-03",
    "updated": "2026-12-22",
    "score": 7.02
   },
   {
-   "name": "Throw An Egg Into Space",
-   "players": 75047,
+   "name": "❄️ Horror One Block [GUNS]",
+   "players": 29203,
+   "genre": "Survival",
+   "lists": [
+    "Up-and-Coming #51",
+    "Top Playing Now #69",
+    "Fun with Friends #19"
+   ],
+   "growth": 1.1,
+   "about": "DAILY MONSTERS - A new daily roster of monsters appear everyday, check daily to see the new ones! Start on ONE block. Survive the NIGHT. Mine your block to grow your island, find guns and craft gear. When night falls, the monsters come. Playable on 🖥️ PC, 📱 mobile, and 🎮 console",
+   "created": "2026-11-30",
+   "updated": "2026-12-24",
+   "score": 7
+  },
+  {
+   "name": "[❄️] Build an Army!",
+   "players": 21633,
    "genre": "Simulation",
    "lists": [
-    "Top Trending #10",
-    "Top Playing Now #26"
+    "Top Trending #41",
+    "Up-and-Coming #27",
+    "Top Playing Now #96"
    ],
-   "growth": null,
-   "about": "Welcome to Throw An Egg Into Space! How to Play: 🥚 Throw your egg as high as you can 🎯 Tap the meter at the top for a PERFECT throw 🐣 Every egg lands and hatches a pet 💰 Put pets in your pen to earn cash 💪 Lift curl bars to gain Strength 🚀 Reach new arenas: the Moon, the Sun, the Universe and beyond 🎁 Join our community server for exclusive codes! 👍 LIke the game for more codes!",
-   "created": "2026-11-10",
-   "updated": "2026-12-23",
-   "score": 6.98
+   "growth": 1.2,
+   "about": "Welcome to Build an Army!🪖 LIKE and JOIN THE GROUP for a permanent cash boost! 🍀Roll for rare troops and vehicles! 🔨Build an insane army! 💥March as far as you can into enemy territory! 💰Earn cash and upgrade your army! 🤔How far can YOUR army get? Use code RELEASE for x2 luck for 15 minutes!",
+   "created": "2026-11-17",
+   "updated": "2026-12-24",
+   "score": 7
   }
  ],
  "minecraft": [
