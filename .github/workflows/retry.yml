@@ -1,0 +1,13 @@
+name: Retry failed runs
+# Starts a failed production or upload run again, up to 2 times, after a pause. The script writer is left out: it has its own second try and a small daily quota.
+on:
+  workflow_run: { workflows: ["Produce approved script", "Queue for YouTube"], types: [completed] }
+permissions: { actions: write }
+jobs:
+  retry:
+    if: contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.run_attempt < 3 && github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", ID: "${{ github.event.workflow_run.id }}" }
+        run: sleep 300; gh run rerun "$ID" --failed && echo "run $ID started again"
