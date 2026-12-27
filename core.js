@@ -33,7 +33,7 @@ export function subtitles(t, colors) {
 export function hook(t, text) { const lines = text.split('\n'), s = .85 + .15 * ease(t / .15); lines.forEach((l, i) => txt(l, W / 2, 235 + i * 88, 70, '#fff', s)); }
 export function title(t, lines, until) { if (t >= until) return; const s = .8 + .2 * ease(t / .2); txt(lines[0], W / 2, 300, 88, '#fff', s); txt(lines[1], W / 2, 415, 118, '#ffd93b', s); }
 
-export function makeRenderer() { const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; return r; }
+export function makeRenderer() { const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); r.setSize(W, H, false); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NeutralToneMapping; return r; }
 export const canvasTex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 async function mix(sfx) {
