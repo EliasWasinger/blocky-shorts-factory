@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-27",
+ "stories": [
+  {
+   "id": "kebab-cookie",
+   "trend": "💰 Sneaky Thief [🎁]",
+   "why": "Es gracioso porque el robo a la mansión más difícil es robar una galleta antes de dormir.",
+   "set": "mine",
+   "cast": [
+    "nico",
+    "hen",
+    "boss"
+   ],
+   "hook": {
+    "es": "POV: robas la mansión más blindada 💀",
+    "en": "POV: you rob the most secured mansion 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Desactivé la trampa de la cocina!",
+     "en": "I disabled the kitchen trap!",
+     "mood": "greedy",
+     "pose": "reach",
+     "event": {
+      "type": "money",
+      "who": "nico",
+      "value": 8000
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Solo cogiste una galleta.",
+     "en": "You just took a cookie.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "boss"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "boss",
+     "es": "¿Quién anda despierto a esta hora?",
+     "en": "Who is awake at this hour?",
+     "mood": "angry"
+    },
+    {
+     "who": "nico",
+     "es": "¡La seguridad del botín es extrema!",
+     "en": "The loot security is extreme!",
+     "mood": "panic",
+     "pose": "flail",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "Mamá tiene buen sueño.",
+     "en": "Mom is a heavy sleeper.",
+     "mood": "chill",
+     "event": {
+      "type": "lose",
+      "who": "nico",
+      "value": 8000
+     },
+     "react": "nico"
+    }
+   ],
+   "score": 9,
+   "note": "La dinámica funciona a la perfección con el ritmo y el remate casero."
+  },
+  {
+   "id": "kebab-wifi",
+   "trend": "THE BLEAK",
+   "why": "Es chistoso porque el monstruo en la oscuridad es el papá esperando el internet.",
+   "set": "mine",
+   "cast": [
+    "nico",
+    "hen",
+    "boss"
+   ],
+   "hook": {
+    "es": "POV: sobrevives al monstruo en la oscuridad 💀",
+    "en": "POV: you survive the monster in the dark 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Mantengan la puerta cerrada o nos atrapa!",
+     "en": "Keep the door shut or it gets us!",
+     "mood": "panic",
+     "pose": "cold",
+     "event": {
+      "type": "shake",
+      "who": "nico"
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Eso no es un monstruo.",
+     "en": "That is not a monster.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "boss"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "boss",
+     "es": "¿Por qué el internet va tan lento?",
+     "en": "Why is the internet so slow?",
+     "mood": "angry"
+    },
+    {
+     "who": "nico",
+     "es": "¡Viene por nosotros en el pasillo!",
+     "en": "It is coming for us in the hall!",
+     "mood": "shock",
+     "pose": "flail",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "El módem necesita reinicio.",
+     "en": "The router needs a reboot.",
+     "mood": "chill",
+     "react": "nico"
+    }
+   ],
+   "score": 8.5,
+   "note": "El contraste entre el terror de supervivencia y el wifi lento es muy universal."
+  },
+  {
+   "id": "kebab-soup",
+   "trend": "[FREE 🎁] Blox Fruits",
+   "why": "Es divertido porque el mar legendario es solo el plato de sopa.",
+   "set": "ice-cave",
+   "cast": [
+    "nico",
+    "hen",
+    "merchant"
+   ],
+   "hook": {
+    "es": "POV: buscas fruta mítica en el mar 💀",
+    "en": "POV: you hunt for a mythical fruit at sea 💀"
+   },
+   "lines": [
+    {
+     "who": "nico",
+     "es": "¡Encontré la fruta más rara del océano!",
+     "en": "I found the rarest fruit in the ocean!",
+     "mood": "greedy",
+     "pose": "reach",
+     "event": {
+      "type": "money",
+      "who": "nico",
+      "value": 5000
+     }
+    },
+    {
+     "who": "hen",
+     "es": "Eso es zanahoria hervida.",
+     "en": "That is boiled carrot.",
+     "mood": "deadpan",
+     "event": {
+      "type": "enter",
+      "who": "merchant"
+     },
+     "react": "nico"
+    },
+    {
+     "who": "merchant",
+     "es": "Te compro el caldo por tres monedas.",
+     "en": "I'll buy the broth for three coins.",
+     "mood": "smug"
+    },
+    {
+     "who": "nico",
+     "es": "¡Es un tesoro marino legendario!",
+     "en": "It is a legendary sea treasure!",
+     "mood": "shock",
+     "pose": "holdup",
+     "event": {
+      "type": "drop",
+      "who": "nico"
+     },
+     "react": "hen"
+    },
+    {
+     "who": "hen",
+     "es": "La sopa sigue fría.",
+     "en": "The soup is still cold.",
+     "mood": "chill",
+     "event": {
+      "type": "lose",
+      "who": "nico",
+      "value": 5000
+     },
+     "react": "nico"
+    }
+   ],
+   "score": 8,
+   "note": "La zanahoria hervida encaja bien con la fantasía del juego."
+  }
+ ]
+}
