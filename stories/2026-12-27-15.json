@@ -30,7 +30,7 @@
     },
     {
      "who": "hen",
-     "es": "Solo cogiste una galleta.",
+     "es": "Solo agarraste una galleta.",
      "en": "You just took a cookie.",
      "mood": "deadpan",
      "event": {
