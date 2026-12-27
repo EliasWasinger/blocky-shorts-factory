@@ -1,0 +1,430 @@
+{
+ "id": "kebab-cookie",
+ "lang": "es",
+ "title": [
+  "",
+  ""
+ ],
+ "hook": "POV: robas la mansión\nmás blindada 💀",
+ "tail": 3.35,
+ "lines": [
+  {
+   "id": "l1",
+   "who": "nico",
+   "gap": 0.1,
+   "text": "¡Desactivé la trampa de la cocina!"
+  },
+  {
+   "id": "l2",
+   "who": "hen",
+   "gap": 1.05,
+   "text": "Solo cogiste una galleta."
+  },
+  {
+   "id": "l3",
+   "who": "boss",
+   "gap": 1.8,
+   "text": "¿Quién anda despierto a esta hora?"
+  },
+  {
+   "id": "l4",
+   "who": "nico",
+   "gap": 0.22,
+   "text": "¡La seguridad del botín es extrema!"
+  },
+  {
+   "id": "l5",
+   "who": "hen",
+   "gap": 1.9,
+   "text": "Mamá tiene buen sueño."
+  }
+ ],
+ "cast": {
+  "nico": [
+   "Puck",
+   "An over-excited young gamer, high energy, fast, very expressive, screams in comic panic when things go wrong."
+  ],
+  "hen": [
+   "Kore",
+   "An unimpressed older hen: completely deadpan, dry, flat and sarcastic, slightly bored, natural pace."
+  ],
+  "boss": [
+   "Orus",
+   "A huge intimidating monster boss with a deep booming voice who has very ordinary, polite, domestic worries."
+  ]
+ },
+ "i18n": {
+  "en": {
+   "title": [
+    "",
+    ""
+   ],
+   "hook": "POV: you rob the most\nsecured mansion 💀",
+   "lines": {
+    "l1": "I disabled the kitchen trap!",
+    "l2": "You just took a cookie.",
+    "l3": "Who is awake at this hour?",
+    "l4": "The loot security is extreme!",
+    "l5": "Mom is a heavy sleeper."
+   },
+   "labels": {}
+  }
+ },
+ "stage": {
+  "set": "mine",
+  "setOptions": {},
+  "actors": {
+   "nico": {
+    "type": "nico",
+    "at": [
+     -0.55,
+     0
+    ],
+    "face": 0.12,
+    "color": "#ffd93b"
+   },
+   "hen": {
+    "type": "hen",
+    "at": [
+     1.05,
+     0.35
+    ],
+    "face": -0.11,
+    "mood": "deadpan",
+    "color": "#ffffff"
+   },
+   "boss": {
+    "type": "boss",
+    "at": [
+     0.3,
+     -2.3
+    ],
+    "face": 0,
+    "scale": 1.7,
+    "hidden": true,
+    "color": "#8dff7a"
+   }
+  },
+  "props": {
+   "b3": {
+    "type": "block",
+    "material": "gold",
+    "size": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "at": [
+     -0.55,
+     2.52,
+     0
+    ],
+    "hidden": true
+   }
+  },
+  "actions": [
+   [
+    "l1-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "greedy"
+    }
+   ],
+   [
+    "l1-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "reach"
+    }
+   ],
+   [
+    "l2-0.04",
+    "hen",
+    "mood",
+    {
+     "name": "deadpan"
+    }
+   ],
+   [
+    "l2.end+0.08",
+    "boss",
+    "show"
+   ],
+   [
+    "l2.end+0.08",
+    "boss",
+    "shake",
+    {
+     "k": 0.16
+    }
+   ],
+   [
+    "l2.end+0.98",
+    "nico",
+    "mood",
+    {
+     "name": "shock"
+    }
+   ],
+   [
+    "l3-0.04",
+    "boss",
+    "mood",
+    {
+     "name": "angry"
+    }
+   ],
+   [
+    "l4-0.04",
+    "nico",
+    "mood",
+    {
+     "name": "panic"
+    }
+   ],
+   [
+    "l4-0.04",
+    "nico",
+    "pose",
+    {
+     "name": "flail"
+    }
+   ],
+   [
+    "l4.end+0.08",
+    "b3",
+    "drop"
+   ],
+   [
+    "l4.end+0.43",
+    "nico",
+    "shake",
+    {
+     "k": 0.15
+    }
+   ],
+   [
+    "l4.end+0.43",
+    "nico",
+    "mood",
+    {
+     "name": "cry"
+    }
+   ],
+   [
+    "l4.end+0.43",
+    "nico",
+    "pose",
+    {
+     "name": "dangle"
+    }
+   ],
+   [
+    "l5-0.04",
+    "hen",
+    "mood",
+    {
+     "name": "chill"
+    }
+   ],
+   [
+    "l5.end+1.38",
+    "nico",
+    "mood",
+    {
+     "name": "shock"
+    }
+   ]
+  ],
+  "shots": [
+   [
+    0,
+    "medium",
+    "nico",
+    {}
+   ],
+   [
+    "l1.end+0.08",
+    "wide",
+    [
+     "nico",
+     "hen"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l2-0.08",
+    "close",
+    "hen",
+    {}
+   ],
+   [
+    "l2.end+0.08",
+    "wide",
+    [
+     "boss",
+     "hen",
+     "nico"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l2.end+0.98",
+    "extreme",
+    "nico",
+    {}
+   ],
+   [
+    "l3-0.08",
+    "low",
+    "boss",
+    {
+     "tilt": -0.06
+    }
+   ],
+   [
+    "l4-0.08",
+    "close",
+    "nico",
+    {
+     "tilt": 0.06
+    }
+   ],
+   [
+    "l4.end+0.08",
+    "wide",
+    [
+     "nico",
+     "hen",
+     "boss"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l4.end+1.08",
+    "close",
+    "hen",
+    {}
+   ],
+   [
+    "l5-0.08",
+    "close",
+    "hen",
+    {}
+   ],
+   [
+    "l5.end+0.08",
+    "wide",
+    [
+     "nico",
+     "hen",
+     "boss"
+    ],
+    {
+     "settle": 0.3,
+     "offset": [
+      0,
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   [
+    "l5.end+1.38",
+    "extreme",
+    "nico",
+    {}
+   ]
+  ],
+  "hud": [
+   {
+    "type": "money",
+    "value": 8000,
+    "from": "l1.end+0.08",
+    "to": "l2.end"
+   },
+   {
+    "type": "money",
+    "value": 8000,
+    "label": "-$$$",
+    "from": "l5",
+    "drain": [
+     "l5.end+0.08",
+     "l5.end+1.18"
+    ],
+    "to": "end"
+   }
+  ],
+  "sounds": [
+   [
+    "l1.end+0.08",
+    "ding"
+   ],
+   [
+    "l2.end+0.08",
+    "boom"
+   ],
+   [
+    "l2.end+0.98",
+    "boom"
+   ],
+   [
+    "l4.end+0.41",
+    "bonk"
+   ],
+   [
+    "l4.end+1.08",
+    "boom"
+   ],
+   [
+    "l5.end+1.18",
+    "boom"
+   ],
+   [
+    "l5.end+1.38",
+    "boom"
+   ]
+  ],
+  "quiet": [
+   [
+    "l1.end+0.08",
+    "l2-0.05"
+   ],
+   [
+    "l2.end+0.08",
+    "l3-0.05"
+   ],
+   [
+    "l4.end+0.08",
+    "l5-0.05"
+   ],
+   [
+    "l5.end+0.08",
+    "end"
+   ]
+  ]
+ }
+}
